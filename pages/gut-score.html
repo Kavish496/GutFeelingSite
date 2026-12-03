@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  Gut Score page — standalone questionnaire integration for GutFeeling.
+  --------------------------------------------------------------------------
+  This page follows the site’s existing inner-page pattern: shared header and
+  footer slots, shared token/base/component styles, and page-scoped additions.
+  Only this page’s content, its dedicated CSS, and its dedicated JavaScript
+  implement the scoring experience; the calculator does not require a backend.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Answer questions about food, daily habits, and digestive symptoms to see a project-defined gut awareness score and a few practical next steps.">
+  <meta name="theme-color" content="#F4F7F6">
+  <title>Gut Score | GutFeeling</title>
+
+  <!-- Use the same fonts and shared visual foundation as the other site pages. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+
+  <!-- Calculator styles are scoped to this page and kept separate from the
+       site's shared component stylesheet. -->
+  <link rel="stylesheet" href="../css/gut-score.css">
+  <link rel="stylesheet" href="../css/gutty.css">
+  <link rel="stylesheet" href="../css/gut-report.css">
+</head>
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main" class="gut-score-page section">
+    <div class="container">
+      <!-- A data issue should fail clearly inside the page without destroying
+           the shared navigation or footer. -->
+      <p id="score-data-error" class="gs-data-error" role="alert" hidden></p>
+
+      <!-- The welcome screen explains the tool before collecting any answers. -->
+      <section id="intro-view" class="gs-intro" aria-labelledby="page-title">
+        <div class="gs-intro__copy">
+          <p class="gs-eyebrow"><span class="gs-eyebrow__dot" aria-hidden="true"></span>A gentle check-in for everyday habits</p>
+          <h1 id="page-title">Get to know your<br><em>gut score.</em></h1>
+          <p class="gs-intro__lead">Reflect on food, daily habits, and digestive symptoms. Your answers create an awareness score and a few small next steps.</p>
+
+          <div class="gs-intro__facts" aria-label="Questionnaire details">
+            <span><span aria-hidden="true">◷</span> About 5–7 minutes</span>
+            <span><span aria-hidden="true">◎</span> 24 questions · 4 sections</span>
+            <span><span aria-hidden="true">↗</span> 15 answers minimum</span>
+          </div>
+
+          <div class="gs-intro__actions">
+            <label class="gs-adult-confirmation" for="adult-confirmation">
+              <input id="adult-confirmation" type="checkbox">
+              <span>This questionnaire is designed for adults aged 18 or older.</span>
+            </label>
+            <p id="intro-error" class="gs-inline-error" role="alert" hidden>Please confirm you are 18 or older to continue.</p>
+            <button id="start-button" class="button button--solid" type="button">Start the check-in <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <!-- Decorative score/microbe motif echoes the site's science-inspired
+             palette. It is hidden from assistive technology because it is art. -->
+        <div class="gs-intro-art" aria-hidden="true">
+          <div class="gs-art-orbit gs-art-orbit--outer"></div>
+          <div class="gs-art-orbit gs-art-orbit--inner"></div>
+          <div class="gs-art-core"><span>your</span><strong>gut</strong><span>story</span></div>
+          <span class="gs-microbe gs-microbe--one"></span>
+          <span class="gs-microbe gs-microbe--two"></span>
+          <span class="gs-microbe gs-microbe--three"></span>
+          <span class="gs-art-caption">small habits, considered together</span>
+        </div>
+      </section>
+
+      <!-- QUESTIONNAIRE VIEW
+           Layout: a progress panel on the left (one row per section, each with
+           its own completion count) and the current question on the right.
+           gut-score.js fills #section-rail and #quiz-panel; the footer buttons
+           below stay in the same place on every question. -->
+      <section id="quiz-view" class="gs-quiz-view" aria-label="Gut score questionnaire" hidden>
+        <div class="gs-quiz-topline">
+          <button id="quit-button" class="gs-text-button" type="button"><span aria-hidden="true">←</span> Exit check-in</button>
+          <p id="answered-count" class="gs-answered-count" aria-live="polite"></p>
+        </div>
+
+        <div class="gs-wizard">
+          <aside class="gs-rail" aria-label="Your progress">
+            <div class="gs-rail__overall">
+              <div class="gs-progress-copy"><span id="section-count">Question 1 of 24</span><span id="progress-percent">0%</span></div>
+              <div id="progress-track" class="gs-progress-track" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <span id="progress-fill" class="gs-progress-fill"></span>
+              </div>
+            </div>
+            <ol id="section-rail" class="gs-steps"></ol>
+            <p class="gs-privacy-note"><span aria-hidden="true">♧</span> Your answers are not saved or stored. When you finish, an anonymous summary (no name or contact details) is sent to our server to write your report.</p>
+          </aside>
+
+          <div class="gs-card">
+            <div id="quiz-panel" class="gs-quiz-panel" aria-live="polite"></div>
+
+            <!-- Previous · Skip · Continue always sit in these three slots. -->
+            <div class="gs-footer">
+              <button id="prev-button" class="button button--quiet" type="button">← Previous</button>
+              <button id="skip-button" class="gs-text-button gs-skip" type="button">Skip this question</button>
+              <button id="next-button" class="button button--primary" type="button">Continue →</button>
+            </div>
+            <p id="minimum-error" class="gs-inline-error" role="alert" hidden></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- One reusable confirmation dialog (exit warning, not-enough-answers). -->
+      <dialog id="gs-dialog" class="gs-dialog" aria-labelledby="gs-dialog-title" aria-describedby="gs-dialog-text">
+        <form method="dialog" class="gs-dialog__box">
+          <h2 id="gs-dialog-title"></h2>
+          <p id="gs-dialog-text"></p>
+          <div class="gs-dialog__actions">
+            <button id="gs-dialog-cancel" class="button button--quiet" value="cancel">Keep answering</button>
+            <button id="gs-dialog-ok" class="button button--primary" value="ok">Leave</button>
+          </div>
+        </form>
+      </dialog>
+
+      <!-- Results are inserted only after the scoring formula has a valid
+           denominator. The result view is kept separate for its reveal motion. -->
+      <section id="result-view" class="gs-result-view" aria-labelledby="result-title" hidden></section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- The shared layout runs first and builds the site's header/footer. The
+       following local scripts provide only score data and score-page behavior. -->
+  <script src="../js/layout.js" defer></script>
+  <script src="../js/gut-score-data.js" defer></script>
+  <script src="../js/gut-score-help.js" defer></script>
+  <script src="../js/gutty.js" defer></script>
+  <script src="../js/gut-report.js" defer></script>
+  <script src="../js/gut-score.js" defer></script>
+</body>
+</html>

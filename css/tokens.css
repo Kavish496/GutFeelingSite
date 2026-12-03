@@ -1,0 +1,69 @@
+/* ==========================================================================
+   tokens.css  —  THE ONE PLACE TO CHANGE THE LOOK OF THE WHOLE SITE
+   --------------------------------------------------------------------------
+   These are "CSS custom properties" (also called CSS variables). You define a
+   value once here, e.g. --color-ink, and then use it anywhere with
+   var(--color-ink). Change it here and every page updates.
+
+   The palette is borrowed from microscopy: Gram staining dyes bacteria purple
+   and pink so they can be told apart under a microscope.
+   ========================================================================== */
+
+:root {
+  /* ---- Colours -------------------------------------------------------- */
+  --color-ink:        #1B2A41;  /* main text: deep blue-black, softer than pure black */
+  --color-ink-soft:   #4A5A70;  /* secondary text (check contrast if you lighten it)   */
+  --color-glass:      #F4F7F6;  /* page background: the colour of a clean microscope slide */
+  --color-white:      #FFFFFF;  /* card surfaces                                        */
+  --color-line:       #D7E0DD;  /* thin borders and dividers                            */
+
+  --color-violet:     #5B3E96;  /* primary accent: crystal-violet stain (links, buttons) */
+  --color-violet-deep:#43297A;  /* hover state for violet                                */
+  --color-violet-wash:#E9E3F5;  /* very light violet for backgrounds                     */
+  --color-pink:       #E4577F;  /* secondary accent: safranin stain (small highlights)   */
+  /* A darker pink for places where WHITE TEXT sits on pink (e.g. the "In development"
+     badge). White on the lighter pink above only reaches 3.5:1; this one reaches
+     4.6:1, which meets the 4.5:1 minimum for small text. */
+  --color-pink-strong:#CF3F6B;
+
+  /* Verdict colours for food cards. Each is always paired with a text label,
+     so the meaning never depends on colour alone (good for colour-blind users). */
+  --verdict-support-bg:  #DDF0E4;
+  --verdict-support-fg:  #1D5A37;
+  --verdict-depends-bg:  #FBEFCB;
+  --verdict-depends-fg:  #7A5A0B;
+  --verdict-limit-bg:    #FADDE5;
+  --verdict-limit-fg:    #8F2447;
+
+  /* ---- Typography ----------------------------------------------------- */
+  --font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-body:    "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* clamp(min, preferred, max) lets text scale smoothly between phone and desktop */
+  --text-s:    0.875rem;
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-m:    clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --text-l:    clamp(1.6rem, 1.3rem + 1.4vw, 2.4rem);
+  --text-xl:   clamp(2.3rem, 1.6rem + 3.4vw, 4.4rem);
+
+  /* ---- Spacing scale (use these instead of random pixel values) ------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.5rem;
+  --space-7: 4rem;
+  --space-8: clamp(4rem, 3rem + 5vw, 8rem);   /* big gaps between page sections */
+
+  /* ---- Shapes --------------------------------------------------------- */
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Layout --------------------------------------------------------- */
+  --width-page: 72rem;     /* maximum width of the page content */
+  --width-text: 38rem;     /* comfortable line length for reading (under 80 characters) */
+  --header-height: 4.5rem;
+}

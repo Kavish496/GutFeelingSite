@@ -1,0 +1,322 @@
+/*
+ * Gut Score page styles — deliberately scoped to the scoring experience.
+ * --------------------------------------------------------------------------
+ * This file reuses tokens from tokens.css and shared button/container patterns
+ * from components.css. Every new selector is rooted under #main.gut-score-page
+ * so this page cannot restyle cards, forms, headers, or typography elsewhere.
+ */
+
+/* The shared .section class supplies the site's vertical rhythm. This page uses
+   a slightly tighter top edge so the welcome card sits close to the sticky nav. */
+#main.gut-score-page { padding-block: var(--space-6) var(--space-7); }
+#main.gut-score-page .container { position: relative; }
+#main.gut-score-page [hidden] { display: none !important; }
+#main.gut-score-page :focus-visible { outline: 3px solid var(--color-pink-strong); outline-offset: 3px; }
+
+/* Error message used only if question data failed to load. */
+#main.gut-score-page .gs-data-error {
+  margin: 0 auto var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid #E7A8B9;
+  border-radius: var(--radius-m);
+  background: #FADDE5;
+  color: #8F2447;
+}
+
+/* Welcome card matches the site's plain-language page introductions and its
+   glass / microscope-slide visual language. */
+#main.gut-score-page .gs-intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  min-height: 560px;
+  margin: var(--space-4) 0 var(--space-6);
+  padding: clamp(2rem, 5vw, 4.5rem);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(ellipse at 92% 12%, rgba(233, 227, 245, 0.68), transparent 22rem),
+    var(--color-white);
+  box-shadow: 0 18px 52px rgba(27, 42, 65, 0.07);
+}
+#main.gut-score-page .gs-intro__copy { position: relative; z-index: 1; max-width: 36rem; }
+#main.gut-score-page .gs-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 var(--space-4);
+  color: var(--color-violet);
+  font-size: var(--text-s);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#main.gut-score-page .gs-eyebrow__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-pink); box-shadow: 0 0 0 4px rgba(228, 87, 127, 0.12); }
+#main.gut-score-page h1 em { color: var(--color-violet); font-style: normal; }
+#main.gut-score-page .gs-intro__lead { max-width: 32rem; color: var(--color-ink-soft); font-size: var(--text-m); line-height: 1.5; }
+#main.gut-score-page .gs-intro__facts { display: flex; flex-wrap: wrap; gap: 8px 17px; margin: var(--space-5) 0 var(--space-5); color: var(--color-ink-soft); font-size: var(--text-s); }
+#main.gut-score-page .gs-intro__facts span span { margin-right: 5px; color: var(--color-pink-strong); font-weight: 700; }
+#main.gut-score-page .gs-intro__actions { display: grid; justify-items: start; gap: 11px; }
+#main.gut-score-page .gs-adult-confirmation { display: flex; align-items: flex-start; gap: 10px; max-width: 27rem; color: var(--color-ink-soft); font-size: var(--text-s); cursor: pointer; }
+#main.gut-score-page .gs-adult-confirmation input { width: 18px; height: 18px; flex: 0 0 auto; margin: 3px 0 0; accent-color: var(--color-violet); }
+#main.gut-score-page .gs-inline-error { margin: 0; color: #8F2447; font-size: var(--text-s); }
+#main.gut-score-page .button { min-height: 48px; padding: 0.72rem 1.25rem; font: inherit; font-weight: 600; line-height: 1.2; text-align: center; cursor: pointer; transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+#main.gut-score-page .button:hover { transform: translateY(-2px); }
+#main.gut-score-page .button--primary { border-color: var(--color-violet); background: var(--color-violet); color: var(--color-white); box-shadow: 0 8px 20px rgba(91, 62, 150, 0.2); }
+#main.gut-score-page .button--primary:hover { border-color: var(--color-violet-deep); background: var(--color-violet-deep); color: var(--color-white); }
+#main.gut-score-page .button--quiet { border-color: var(--color-line); background: var(--color-white); color: var(--color-ink); }
+#main.gut-score-page .button--quiet:hover { border-color: var(--color-violet); color: var(--color-violet); }
+
+/* The welcome illustration is built from CSS shapes so no image asset or added
+   dependency is needed. Its motion pauses under the system reduced-motion flag. */
+#main.gut-score-page .gs-intro-art { position: relative; display: grid; width: min(100%, 390px); aspect-ratio: 1; place-items: center; justify-self: end; }
+#main.gut-score-page .gs-art-orbit { position: absolute; border-radius: 50%; }
+#main.gut-score-page .gs-art-orbit--outer { inset: 4%; border: 1px solid #E5DDF1; background: radial-gradient(circle at 55% 35%, rgba(233, 227, 245, 0.68), rgba(244, 247, 246, 0.08) 65%); animation: gs-orbit-breathe 7s ease-in-out infinite; }
+#main.gut-score-page .gs-art-orbit--inner { inset: 17%; border: 1px dashed rgba(91, 62, 150, 0.28); transform: rotate(-18deg); }
+#main.gut-score-page .gs-art-core { display: flex; width: 45%; aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #E8E0F2; border-radius: 50%; background: #FCFBFE; box-shadow: 0 18px 50px rgba(91, 62, 150, 0.12); color: var(--color-ink-soft); font-size: var(--text-s); line-height: 1.35; }
+#main.gut-score-page .gs-art-core strong { color: var(--color-violet); font-family: var(--font-display); font-size: 2.2rem; font-weight: 400; }
+#main.gut-score-page .gs-microbe { position: absolute; display: block; border: 1px solid rgba(207, 63, 107, 0.5); border-radius: 999px; background: rgba(228, 87, 127, 0.12); }
+#main.gut-score-page .gs-microbe::before, #main.gut-score-page .gs-microbe::after { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--color-pink-strong); content: ""; }
+#main.gut-score-page .gs-microbe--one { top: 18%; right: 19%; width: 50px; height: 17px; transform: rotate(28deg); animation: gs-float-one 5s ease-in-out infinite; }
+#main.gut-score-page .gs-microbe--one::before { top: 5px; left: 11px; } #main.gut-score-page .gs-microbe--one::after { top: 6px; right: 11px; }
+#main.gut-score-page .gs-microbe--two { bottom: 21%; left: 11%; width: 34px; height: 13px; transform: rotate(-33deg); animation: gs-float-two 6s ease-in-out infinite; }
+#main.gut-score-page .gs-microbe--two::before { top: 3px; left: 8px; } #main.gut-score-page .gs-microbe--two::after { top: 4px; right: 8px; }
+#main.gut-score-page .gs-microbe--three { top: 29%; left: 16%; width: 15px; height: 15px; border-color: rgba(91, 62, 150, 0.4); border-radius: 50%; background: rgba(91, 62, 150, 0.13); }
+#main.gut-score-page .gs-art-caption { position: absolute; right: 4%; bottom: 8%; color: var(--color-ink-soft); font-size: 0.76rem; letter-spacing: 0.03em; }
+
+/* ==========================================================================
+   QUESTIONNAIRE (step-by-step layout)
+   --------------------------------------------------------------------------
+   Page-scoped colour tokens: every colour below comes from these --gs-*
+   variables, which are built from the site tokens. If a dark theme is added to
+   tokens.css later, redefine just these few lines under the dark selector.
+   ========================================================================== */
+#main.gut-score-page {
+  --gs-surface:   var(--color-white);
+  --gs-surface-2: var(--color-glass);
+  --gs-line:      var(--color-line);
+  --gs-text:      var(--color-ink);
+  --gs-text-soft: var(--color-ink-soft);
+  --gs-accent:    var(--color-violet);
+  --gs-accent-strong: var(--color-violet-deep);
+  --gs-accent-wash:   var(--color-violet-wash);
+  --gs-on-accent: #FFFFFF;
+  --gs-control:   #7B8798;      /* unselected radio outline: 3:1 against white */
+  --gs-danger:    #8F2447;
+}
+#main.gut-score-page .gs-quiz-view { max-width: 1060px; margin: var(--space-4) auto var(--space-6); animation: gs-fade-up 420ms ease both; }
+#main.gut-score-page .gs-quiz-topline { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: var(--space-4); }
+#main.gut-score-page .gs-text-button { padding: 6px 0; border: 0; background: transparent; color: var(--gs-text-soft); font: inherit; font-size: var(--text-s); cursor: pointer; }
+#main.gut-score-page .gs-text-button:hover { color: var(--gs-accent); text-decoration: underline; }
+#main.gut-score-page .gs-answered-count { margin: 0; color: var(--gs-text-soft); font-size: var(--text-s); }
+
+/* Two columns: progress panel + question card. */
+#main.gut-score-page .gs-wizard { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+
+/* ---- Progress panel ---- */
+#main.gut-score-page .gs-rail { position: sticky; top: calc(var(--header-height) + 1rem); padding: 20px; border: 1px solid var(--gs-line); border-radius: var(--radius-m); background: var(--gs-surface); }
+#main.gut-score-page .gs-progress-copy { display: flex; justify-content: space-between; margin-bottom: 8px; color: var(--gs-text-soft); font-size: var(--text-s); font-weight: 600; }
+#main.gut-score-page .gs-progress-track { height: 7px; overflow: hidden; border-radius: 99px; background: var(--gs-line); }
+#main.gut-score-page .gs-progress-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-violet), var(--color-pink)); transition: width 500ms cubic-bezier(.2,.8,.2,1); }
+#main.gut-score-page .gs-steps { display: grid; gap: 6px; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#main.gut-score-page .gs-step__btn { position: relative; display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; width: 100%; padding: 10px 11px; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--gs-text); font: inherit; text-align: left; cursor: pointer; transition: background-color 160ms ease, border-color 160ms ease; }
+#main.gut-score-page .gs-step__btn:hover { background: var(--gs-surface-2); }
+#main.gut-score-page .gs-step.is-active .gs-step__btn { border-color: var(--gs-accent); background: var(--gs-accent-wash); }
+#main.gut-score-page .gs-step__badge { display: grid; width: 30px; height: 30px; grid-row: span 2; align-self: center; place-items: center; border: 2px solid var(--gs-control); border-radius: 50%; color: var(--gs-text-soft); font-size: 0.82rem; font-weight: 700; transition: all 200ms ease; }
+#main.gut-score-page .gs-step.is-active .gs-step__badge { border-color: var(--gs-accent); color: var(--gs-accent); }
+#main.gut-score-page .gs-step.is-complete .gs-step__badge { border-color: #2F7A52; background: #2F7A52; color: #fff; }
+#main.gut-score-page .gs-step__text { display: grid; gap: 1px; min-width: 0; }
+#main.gut-score-page .gs-step__text strong { font-size: 0.92rem; }
+#main.gut-score-page .gs-step__text span { color: var(--gs-text-soft); font-size: 0.78rem; }
+#main.gut-score-page .gs-step__bar { grid-column: 2; height: 4px; margin-top: 7px; overflow: hidden; border-radius: 9px; background: var(--gs-line); }
+#main.gut-score-page .gs-step__bar span { display: block; height: 100%; border-radius: inherit; background: var(--gs-accent); transition: width 400ms ease; }
+#main.gut-score-page .gs-step.is-complete .gs-step__bar span { background: #2F7A52; }
+#main.gut-score-page .gs-privacy-note { display: flex; gap: 8px; margin: var(--space-4) 0 0; padding-top: var(--space-4); border-top: 1px solid var(--gs-line); color: var(--gs-text-soft); font-size: 0.78rem; line-height: 1.45; }
+#main.gut-score-page .gs-privacy-note span { color: #2F7A52; }
+
+/* ---- Question card ---- */
+#main.gut-score-page .gs-card { overflow: clip; border: 1px solid var(--gs-line); border-radius: var(--radius-m); background: var(--gs-surface); box-shadow: 0 16px 44px rgba(27, 42, 65, 0.06); }
+#main.gut-score-page .gs-quiz-panel { min-height: 650px; padding: clamp(1.25rem, 4vw, 2.4rem); }
+#main.gut-score-page .gs-qhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: var(--space-4); }
+#main.gut-score-page .section-kicker { margin: 0; color: var(--color-pink-strong); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+#main.gut-score-page .gs-dots { display: flex; gap: 4px; }
+#main.gut-score-page .gs-dot { position: relative; width: 22px; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+#main.gut-score-page .gs-dot::before { content: ""; position: absolute; inset: 6px; border: 2px solid var(--gs-control); border-radius: 50%; transition: all 160ms ease; }
+#main.gut-score-page .gs-dot.is-answered::before { border-color: var(--gs-accent); background: var(--gs-accent); }
+#main.gut-score-page .gs-dot.is-skipped::before { border-style: dashed; }
+#main.gut-score-page .gs-dot.is-current::after { content: ""; position: absolute; inset: 1px; border: 2px solid var(--color-pink-strong); border-radius: 50%; }
+#main.gut-score-page .gs-qtopic { margin: 0 0 6px; color: var(--gs-accent); font-size: 0.86rem; font-weight: 700; }
+#main.gut-score-page .gs-qtitle { margin: 0; font-family: var(--font-display); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem); font-weight: 400; line-height: 1.25; outline: none; }
+#main.gut-score-page .gs-qextra { margin: 8px 0 0; color: var(--gs-text-soft); font-size: var(--text-s); }
+
+/* "In plain words" explanation */
+#main.gut-score-page .gs-note { max-width: 46rem; margin: var(--space-4) 0 0; padding: 12px 14px; border-left: 3px solid var(--color-violet); border-radius: 0 10px 10px 0; background: var(--gs-surface-2); color: var(--gs-text-soft); font-size: 0.88rem; line-height: 1.5; }
+#main.gut-score-page .gs-note__label { display: block; margin-bottom: 2px; color: var(--gs-accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+#main.gut-score-page .gs-note--hint { border-left-color: var(--color-pink); }
+
+/* ⓘ tooltips */
+#main.gut-score-page .gs-tips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-3); }
+#main.gut-score-page .gs-tip { position: relative; }
+#main.gut-score-page .gs-tip__btn { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px 5px 6px; border: 1px solid var(--gs-line); border-radius: var(--radius-pill); background: var(--gs-surface); color: var(--gs-accent); font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+#main.gut-score-page .gs-tip__btn:hover, #main.gut-score-page .gs-tip__btn[aria-expanded="true"] { border-color: var(--gs-accent); background: var(--gs-accent-wash); }
+#main.gut-score-page .gs-tip__i { display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; background: var(--gs-accent); color: var(--gs-on-accent); font-family: Georgia, serif; font-size: 0.72rem; font-style: italic; font-weight: 700; }
+#main.gut-score-page .gs-tip__pop { position: absolute; z-index: 5; top: calc(100% + 8px); left: 0; width: min(22rem, calc(100vw - 3rem)); padding: 13px 15px; border: 1px solid var(--gs-accent); border-radius: 12px; background: var(--gs-surface); box-shadow: 0 14px 34px rgba(27, 42, 65, 0.18); color: var(--gs-text-soft); font-size: 0.84rem; line-height: 1.5; animation: gs-fade-up 160ms ease both; }
+#main.gut-score-page .gs-tip__pop strong { display: block; margin-bottom: 3px; color: var(--gs-text); }
+
+/* ---- Answer options (selected state is deliberately strong) ---- */
+#main.gut-score-page .gs-question { min-width: 0; margin: var(--space-4) 0 0; padding: 0; border: 0; }
+#main.gut-score-page .gs-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+#main.gut-score-page .gs-option { position: relative; display: flex; min-height: 56px; align-items: center; gap: 13px; padding: 11px 14px; border: 2px solid var(--gs-line); border-radius: 14px; background: var(--gs-surface); color: var(--gs-text); cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease, box-shadow 150ms ease; }
+#main.gut-score-page .gs-option:hover { border-color: #A895CC; transform: translateY(-1px); }
+#main.gut-score-page .gs-option input { position: absolute; opacity: 0; pointer-events: none; }
+#main.gut-score-page .gs-option:has(input:focus-visible) { outline: 3px solid var(--color-pink-strong); outline-offset: 2px; }
+#main.gut-score-page .gs-option__mark { display: grid; width: 24px; height: 24px; flex: 0 0 auto; place-items: center; border: 2px solid var(--gs-control); border-radius: 50%; color: transparent; transition: all 160ms ease; }
+#main.gut-score-page .gs-option__mark svg { transform: scale(.4); transition: transform 180ms cubic-bezier(.3,1.6,.5,1); }
+#main.gut-score-page .gs-option__text { font-size: 0.95rem; line-height: 1.35; }
+#main.gut-score-page .gs-option.is-selected { border-color: var(--gs-accent); background: var(--gs-accent); color: var(--gs-on-accent); box-shadow: 0 8px 22px rgba(91, 62, 150, 0.28); }
+#main.gut-score-page .gs-option.is-selected .gs-option__text { font-weight: 700; }
+#main.gut-score-page .gs-option.is-selected .gs-option__mark { border-color: #fff; background: #fff; color: var(--gs-accent); }
+#main.gut-score-page .gs-option.is-selected .gs-option__mark svg { transform: scale(1); }
+#main.gut-score-page .gs-option.is-selected:hover { transform: none; border-color: var(--gs-accent-strong); }
+
+/* ---- Bristol Stool Scale cards ---- */
+#main.gut-score-page .gs-options--bristol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#main.gut-score-page .gs-option--bristol { flex-wrap: wrap; align-content: flex-start; gap: 8px; padding: 12px; }
+#main.gut-score-page .gs-option--bristol .gs-option__mark { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; }
+#main.gut-score-page .gs-bristol__art { display: flex; width: 100%; min-height: 64px; align-items: center; justify-content: center; gap: 4px; padding: 6px 0; border-radius: 10px; background: var(--gs-surface-2); color: var(--color-violet); }
+#main.gut-score-page .gs-bristol__art svg { width: 84px; height: 52px; fill: currentColor; }
+#main.gut-score-page .gs-bristol__art .bs-cut { fill: none; stroke: var(--gs-surface-2); stroke-width: 2.2; stroke-linecap: round; }
+#main.gut-score-page .gs-option--bristol .gs-option__text { display: grid; width: 100%; gap: 2px; }
+#main.gut-score-page .gs-option--bristol .gs-option__text span { font-size: 0.8rem; opacity: 0.85; }
+#main.gut-score-page .gs-option--bristol.is-selected .gs-bristol__art { background: rgba(255, 255, 255, 0.16); color: #fff; }
+#main.gut-score-page .gs-option--bristol.is-selected .gs-bristol__art .bs-cut { stroke: var(--gs-accent); }
+#main.gut-score-page .gs-bristol__scale { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--gs-text-soft); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+#main.gut-score-page .gs-bristol__scale i { flex: 1; height: 4px; border-radius: 9px; background: linear-gradient(90deg, #C9B8E6, var(--color-violet), var(--color-pink)); }
+
+/* ---- Footer: Previous | Skip | Continue stay in the same three slots ---- */
+#main.gut-score-page .gs-footer { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 16px clamp(1.25rem, 4vw, 2.4rem); border-top: 1px solid var(--gs-line); background: var(--gs-surface-2); }
+#main.gut-score-page .gs-footer .button { min-width: 140px; }
+#main.gut-score-page #prev-button { justify-self: start; }
+#main.gut-score-page #next-button { justify-self: end; }
+#main.gut-score-page .gs-skip { justify-self: center; }
+#main.gut-score-page .gs-footer .button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+#main.gut-score-page #next-button.is-waiting { border-color: var(--gs-line); background: var(--gs-line); color: var(--gs-text-soft); box-shadow: none; }
+#main.gut-score-page .gs-card > .gs-inline-error { margin: 0; padding: 10px clamp(1.25rem, 4vw, 2.4rem) 14px; background: var(--gs-surface-2); color: var(--gs-danger); font-weight: 600; text-align: right; }
+
+/* ---- Confirmation dialog ---- */
+#main.gut-score-page ~ .gs-dialog, .gs-dialog { width: min(26rem, calc(100vw - 2rem)); padding: 0; border: 1px solid var(--color-line); border-radius: var(--radius-m); background: var(--color-white); color: var(--color-ink); box-shadow: 0 30px 80px rgba(27, 42, 65, 0.3); }
+.gs-dialog::backdrop { background: rgba(27, 42, 65, 0.5); backdrop-filter: blur(2px); }
+.gs-dialog[open] { animation: gs-fade-up 220ms ease both; }
+.gs-dialog__box { padding: 26px; }
+.gs-dialog h2 { margin: 0 0 8px; font-size: var(--text-m); }
+.gs-dialog p { margin: 0; color: var(--color-ink-soft); }
+.gs-dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.gs-dialog .button { min-height: 46px; padding: 0.65rem 1.1rem; font: inherit; font-weight: 600; cursor: pointer; }
+.gs-dialog .button--primary { border-color: var(--color-violet); background: var(--color-violet); color: #fff; }
+.gs-dialog .button--primary.gs-danger { border-color: #8F2447; background: #8F2447; }
+.gs-dialog .button--quiet { border-color: var(--color-line); background: var(--color-white); color: var(--color-ink); }
+.gs-dialog :focus-visible { outline: 3px solid var(--color-pink-strong); outline-offset: 2px; }
+
+/* ---- Responsive ---- */
+@media (max-width: 860px) {
+  #main.gut-score-page .gs-wizard { grid-template-columns: 1fr; gap: var(--space-4); }
+  /* The progress panel becomes a compact strip of four section tiles. */
+  #main.gut-score-page .gs-rail { position: static; padding: 14px; }
+  #main.gut-score-page .gs-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; gap: 6px; }
+  #main.gut-score-page .gs-step__btn { grid-template-columns: 1fr; padding: 8px 6px; text-align: center; justify-items: center; }
+  #main.gut-score-page .gs-step__badge { grid-row: auto; width: 26px; height: 26px; margin-bottom: 4px; }
+  #main.gut-score-page .gs-step__text strong { font-size: 0.74rem; line-height: 1.2; }
+  #main.gut-score-page .gs-step__text span { font-size: 0.7rem; }
+  #main.gut-score-page .gs-step__bar { grid-column: 1; width: 100%; }
+  #main.gut-score-page .gs-privacy-note { display: none; }
+}
+@media (max-width: 560px) {
+  #main.gut-score-page .gs-quiz-topline { align-items: flex-start; flex-direction: column; gap: 4px; }
+  #main.gut-score-page .gs-quiz-panel { min-height: 0; }
+  #main.gut-score-page .gs-options--bristol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #main.gut-score-page .gs-footer { box-shadow: 0 -8px 20px rgba(27, 42, 65, 0.06); }
+  #main.gut-score-page .gs-footer { grid-template-columns: 1fr 1fr; grid-template-areas: "skip skip" "prev next"; }
+  #main.gut-score-page .gs-skip { grid-area: skip; }
+  #main.gut-score-page #prev-button { grid-area: prev; }
+  #main.gut-score-page #next-button { grid-area: next; }
+  #main.gut-score-page .gs-footer .button { min-width: 0; width: 100%; }
+  #main.gut-score-page .gs-card > .gs-inline-error { text-align: left; }
+}
+
+
+/* Result summary and animated score dial. The number and text remain available
+   to assistive technology; the dial itself is decorative. */
+#main.gut-score-page .gs-result-view { max-width: 1000px; margin: var(--space-4) auto var(--space-6); animation: gs-fade-up 500ms ease both; }
+#main.gut-score-page .result-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: var(--space-4); }
+#main.gut-score-page .result-header .gs-eyebrow { margin-bottom: 8px; }
+#main.gut-score-page .result-header h1 { margin: 0; font-size: var(--text-l); }
+#main.gut-score-page .result-header p { margin: 0 0 5px; color: var(--color-ink-soft); }
+#main.gut-score-page .result-hero { display: grid; grid-template-columns: 205px 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 3.75rem); padding: clamp(1.5rem, 5vw, 3.25rem); border: 1px solid var(--color-line); border-radius: var(--radius-l); background: var(--color-white); box-shadow: 0 16px 44px rgba(27, 42, 65, 0.06); }
+#main.gut-score-page .score-dial { --score-progress: 0%; position: relative; display: grid; width: 190px; aspect-ratio: 1; place-items: center; margin: 0 auto; border-radius: 50%; background: conic-gradient(from -90deg, var(--color-violet) 0%, var(--color-pink) var(--score-progress), #E7ECE9 var(--score-progress) 100%); transition: background 1.3s cubic-bezier(.2,.8,.2,1); }
+#main.gut-score-page .score-dial::before { position: absolute; inset: 11px; border-radius: 50%; background: var(--color-white); content: ""; }
+#main.gut-score-page .score-dial__content { position: relative; display: grid; justify-items: center; line-height: 1.1; }
+#main.gut-score-page .score-dial__number { font-family: var(--font-display); font-size: 3.4rem; color: var(--color-ink); }
+#main.gut-score-page .score-dial__label { margin-top: 6px; color: var(--color-ink-soft); font-size: var(--text-s); }
+#main.gut-score-page .score-copy h2 { margin-bottom: 10px; color: var(--color-violet); font-size: var(--text-l); }
+#main.gut-score-page .score-copy p { max-width: 640px; color: var(--color-ink-soft); }
+#main.gut-score-page .score-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--space-4); }
+#main.gut-score-page .meta-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--color-glass); color: var(--color-ink-soft); font-size: 0.78rem; }
+#main.gut-score-page .meta-chip strong { color: var(--color-ink); }
+#main.gut-score-page .score-disclaimer { margin: 12px 0 0; color: var(--color-ink-soft); font-size: 0.79rem; }
+#main.gut-score-page .result-section { margin-top: var(--space-5); }
+#main.gut-score-page .result-section__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+#main.gut-score-page .result-section__heading h2 { margin: 0; font-size: var(--text-m); }
+#main.gut-score-page .result-section__heading p { margin: 0; color: var(--color-ink-soft); font-size: var(--text-s); }
+#main.gut-score-page .recommendation-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 13px; }
+#main.gut-score-page .recommendation-card { position: relative; overflow: hidden; padding: 20px; border: 1px solid var(--color-line); border-radius: var(--radius-m); background: var(--color-white); animation: gs-fade-up 520ms ease both; animation-delay: var(--card-delay, 0ms); }
+#main.gut-score-page .recommendation-card::before { position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--card-accent, var(--color-violet)); content: ""; }
+#main.gut-score-page .recommendation-card h3 { margin-bottom: 8px; font-size: var(--text-base); }
+#main.gut-score-page .recommendation-card p { margin: 0; color: var(--color-ink-soft); font-size: var(--text-s); }
+#main.gut-score-page .recommendation-card__tag { display: inline-block; margin-bottom: 9px; color: var(--color-violet); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+#main.gut-score-page .recommendation-card--diet { --card-accent: var(--color-violet); }
+#main.gut-score-page .recommendation-card--lifestyle { --card-accent: #7DAA91; }
+#main.gut-score-page .recommendation-card--symptom { --card-accent: var(--color-pink-strong); }
+#main.gut-score-page .recommendation-card--context { --card-accent: #D3A744; }
+#main.gut-score-page .care-banner { padding: 19px 22px; border: 1px solid #E7A8B9; border-radius: var(--radius-m); background: #FADDE5; color: #8F2447; }
+#main.gut-score-page .care-banner h3 { margin-bottom: 7px; font-family: var(--font-body); font-size: var(--text-base); font-weight: 700; }
+#main.gut-score-page .care-banner p { margin: 0; max-width: 760px; font-size: var(--text-s); }
+#main.gut-score-page .care-banner--soft { border-color: #E9D9A8; background: #FBEFCB; color: #7A5A0B; }
+#main.gut-score-page .empty-recommendations { padding: 20px; border: 1px dashed #B9C9C1; border-radius: var(--radius-m); background: rgba(255, 255, 255, 0.7); color: var(--color-ink-soft); }
+#main.gut-score-page .empty-recommendations p { margin: 0; }
+#main.gut-score-page .result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-5); }
+#main.gut-score-page .score-band-key { display: flex; flex-wrap: wrap; gap: 7px; margin-top: var(--space-3); }
+#main.gut-score-page .band-pill { padding: 4px 9px; border: 1px solid #E7EAE8; border-radius: var(--radius-pill); background: #FBFCFB; color: var(--color-ink-soft); font-size: 0.74rem; }
+#main.gut-score-page .band-pill--active { border-color: #B9A7DA; background: var(--color-violet-wash); color: var(--color-violet); font-weight: 700; }
+
+/* Motion is decorative only; every questionnaire state stays usable when the
+   visitor has enabled reduced motion at the operating-system level. */
+@keyframes gs-fade-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes gs-orbit-breathe { 0%, 100% { transform: scale(0.98); opacity: 0.82; } 50% { transform: scale(1.02); opacity: 1; } }
+@keyframes gs-float-one { 0%, 100% { transform: translate(0, 0) rotate(28deg); } 50% { transform: translate(6px, -8px) rotate(34deg); } }
+@keyframes gs-float-two { 0%, 100% { transform: translate(0, 0) rotate(-33deg); } 50% { transform: translate(-6px, 7px) rotate(-25deg); } }
+
+@media (max-width: 760px) {
+  #main.gut-score-page .gs-intro { grid-template-columns: 1fr; min-height: auto; padding: 30px 24px; }
+  #main.gut-score-page .gs-intro-art { width: min(74vw, 300px); justify-self: center; margin-top: var(--space-4); }
+  #main.gut-score-page .result-hero { grid-template-columns: 1fr; text-align: center; }
+  #main.gut-score-page .score-copy p { margin-inline: auto; }
+  #main.gut-score-page .score-meta, #main.gut-score-page .score-band-key { justify-content: center; }
+  #main.gut-score-page .result-header { align-items: flex-start; flex-direction: column; }
+  #main.gut-score-page .result-section__heading { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 430px) {
+  #main.gut-score-page .result-actions .button { width: 100%; }
+  #main.gut-score-page .score-dial { width: 176px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #main.gut-score-page *, #main.gut-score-page *::before, #main.gut-score-page *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+
+/* Revised result dashboard: area bars, strengths and next-step cards. */
+#main.gut-score-page .dashboard-breakdown{padding:1.4rem;background:var(--color-white);border:1px solid var(--color-line);border-radius:var(--radius-m)}
+#main.gut-score-page .category-chart{display:grid;gap:1rem}.category-row__label{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.35rem;font-size:.9rem}.category-row__label span{color:var(--color-ink-soft);font-size:.8rem}.category-track{height:.65rem;border-radius:99px;background:var(--color-glass);overflow:hidden}.category-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--color-violet),var(--color-pink));transition:width .8s ease}
+#main.gut-score-page .dashboard-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}.dashboard-card{padding:1.1rem;background:var(--color-white);border:1px solid var(--color-line);border-top:3px solid var(--color-violet);border-radius:var(--radius-m);animation:gs-fade-up .45s both}.dashboard-card--strength{border-top-color:#55A27B}.dashboard-card h3{font-family:var(--font-body);font-size:1rem;font-weight:700;margin:.25rem 0 .5rem}.dashboard-card p{font-size:.9rem;color:var(--color-ink-soft);margin:0}.dashboard-card .recommendation-card__tag{color:var(--color-violet);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700}.result-hero{align-items:center}#main.gut-score-page .care-banner{margin:1.2rem 0;padding:1.1rem 1.3rem;border:1px solid var(--verdict-limit-fg);border-radius:var(--radius-m);background:var(--verdict-limit-bg);color:var(--verdict-limit-fg)}#main.gut-score-page .care-banner h3{font-size:1rem;margin-bottom:.3rem;font-family:var(--font-body);font-weight:700}#main.gut-score-page .care-banner p{margin:0;font-size:.9rem;max-width:60rem}
+@media(max-width:780px){#main.gut-score-page .dashboard-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){#main.gut-score-page .dashboard-grid{grid-template-columns:1fr}.category-row__label{align-items:flex-start;flex-direction:column;gap:0}}

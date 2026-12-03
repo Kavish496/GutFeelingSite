@@ -1,0 +1,104 @@
+/* ==========================================================================
+   base.css  —  resets and default styling for plain HTML elements
+   --------------------------------------------------------------------------
+   Anything here applies to ordinary tags (body, h1, p, a ...) rather than to
+   specific components. Component styles live in components.css.
+   ========================================================================== */
+
+/* Make width/height include padding and border: far easier to reason about. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* Smooth scrolling for in-page links like #food-sets. Switched off below for
+     people who have asked their device to reduce motion. */
+  scroll-behavior: smooth;
+  /* The header is "sticky" (it stays at the top while you scroll). Without this
+     line, jumping to a link like #sleep would hide the top of that section
+     behind the header. scroll-padding-top tells the browser to stop short of
+     the top by the header's height plus a little breathing room. */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+  /* Stops iOS from resizing text on rotation. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-glass);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Headings ---------------------------------------------------------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;          /* Young Serif only has one weight; avoid fake bold */
+  line-height: 1.15;
+  margin: 0 0 var(--space-4);
+  letter-spacing: -0.01em;
+  text-wrap: balance;        /* nicer line breaks in headings (ignored if unsupported) */
+}
+h1 { font-size: var(--text-xl); }
+h2 { font-size: var(--text-l); }
+h3 { font-size: var(--text-m); }
+
+p { margin: 0 0 var(--space-4); max-width: var(--width-text); }
+
+a {
+  color: var(--color-violet);
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--color-violet-deep); }
+
+img, svg, canvas { display: block; max-width: 100%; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+/* ---- Keyboard focus ----------------------------------------------------- */
+/* A clear ring for anyone navigating with the Tab key. :focus-visible only
+   shows it for keyboard users, not for mouse clicks. */
+:focus-visible {
+  outline: 3px solid var(--color-pink);
+  outline-offset: 3px;
+  border-radius: var(--radius-s);
+}
+
+/* ---- Skip link ---------------------------------------------------------- */
+/* Hidden until a keyboard user tabs to it; lets them jump past the menu. */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -4rem;
+  background: var(--color-ink);
+  color: var(--color-white);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-s);
+  z-index: 100;
+}
+.skip-link:focus { top: var(--space-4); color: var(--color-white); }
+
+/* ---- Layout helpers ----------------------------------------------------- */
+.container {
+  width: min(100% - 2.5rem, var(--width-page));  /* 1.25rem breathing room each side on phones */
+  margin-inline: auto;
+}
+
+/* Text for screen readers only (visually hidden). */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Respect "reduce motion" ------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

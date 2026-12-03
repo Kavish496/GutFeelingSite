@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!--
+  lifestyle-habits.html  —  LIFESTYLE HABITS PAGE
+  ----------------------------------------------------------------------------
+  One section per habit. The Home page cards link to these sections using the
+  id of each <section>:  #activity  #sleep  #water  #stress  #alcohol  #smoking
+
+  Every habit section follows the same template, so adding a seventh habit is
+  a copy-and-edit job:
+      left column : title, one-line summary, verdict label, evidence note
+      right column: short-term effect, long-term effect, overall health, what helps
+
+  This page lives inside /pages/, so it uses data-root="../" (see js/layout.js)
+  and "../" at the start of its stylesheet and script paths.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lifestyle habits | GutFeeling</title>
+  <meta name="description" content="How water, sleep, stress, alcohol, smoking and physical activity affect your gut and your overall health, with a plain-language note on how strong the evidence is.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <!-- "../" means "go up one folder", because this file is inside /pages/ -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+</head>
+
+<body data-root="../">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <!-- ======================= PAGE INTRO ======================= -->
+    <header class="page-head">
+      <div class="container">
+        <h1>Lifestyle habits and your gut</h1>
+        <p>
+          What you do each day matters as well as what you eat. Here is what
+          research says about six habits, and how sure scientists are about each one.
+        </p>
+
+        <!-- Jump links. These are links (<a>), not buttons, because they take you
+             to another part of the page. They reuse the ".chip" look from the Home page. -->
+        <nav class="chips" aria-label="Jump to a habit">
+          <a class="chip" href="#activity">Physical activity</a>
+          <a class="chip" href="#sleep">Sleep</a>
+          <a class="chip" href="#water">Water intake</a>
+          <a class="chip" href="#stress">Stress</a>
+          <a class="chip" href="#alcohol">Alcohol</a>
+          <a class="chip" href="#smoking">Smoking</a>
+        </nav>
+
+        <p class="food-note">
+          Most of the research here is observational, so it shows links, not proof that
+          one thing causes another. This page is general education, not advice for any one person.
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+
+      <!-- ======================= 1. PHYSICAL ACTIVITY ======================= -->
+      <section class="habit" id="activity" aria-labelledby="activity-title">
+        <div class="habit__intro">
+          <h2 id="activity-title">Physical activity</h2>
+          <span class="verdict verdict--support">Usually supports</span>
+          <p>Regular movement is good for your body in many well-proven ways. Its effect on gut microbes in particular is still being worked out.</p>
+          <p class="habit__evidence"><strong>How strong is the evidence?</strong> Mixed. Human studies are small and results vary.</p>
+        </div>
+
+        <div class="habit__body">
+          <div class="habit__block">
+            <h3>In the short term</h3>
+            <p>Movement helps keep your bowels regular and can ease constipation. Very hard exercise, such as a long run, can upset the stomach in some people.</p>
+          </div>
+          <div class="habit__block">
+            <h3>In the long term</h3>
+            <p>
+              Some studies find more of certain bacteria in people who exercise, such as
+              <em>Roseburia</em>, which makes butyrate, a fuel for the cells lining your colon.
+              A review of 32 human and animal studies found this pattern, but most human
+              studies saw no clear change in overall microbial variety, and many did not
+              account for diet.
+            </p>
+          </div>
+          <div class="habit__block">
+            <h3>For your overall health</h3>
+            <p>Regular activity lowers the risk of heart disease and type 2 diabetes, and supports mood and sleep. The World Health Organization advises adults to aim for 150 to 300 minutes of moderate activity a week.</p>
+          </div>
+          <div class="habit__block">
+            <h3>What helps</h3>
+            <p>Brisk walking, cycling, yoga, swimming, playing a sport, taking the stairs. Start small and build up gradually.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 2. SLEEP ======================= -->
+      <section class="habit" id="sleep" aria-labelledby="sleep-title">
+        <div class="habit__intro">
+          <h2 id="sleep-title">Sleep</h2>
+          <span class="verdict verdict--support">Usually supports</span>
+          <p>Sleep and gut microbes seem to influence each other, so the link runs in both directions.</p>
+          <p class="habit__evidence"><strong>How strong is the evidence?</strong> Early. Most detailed studies are in animals, and human studies are small.</p>
+        </div>
+
+        <div class="habit__body">
+          <div class="habit__block">
+            <h3>In the short term</h3>
+            <p>In some small studies, short or disrupted sleep was linked with changes in gut bacteria, including lower variety. Results differ from study to study.</p>
+          </div>
+          <div class="habit__block">
+            <h3>In the long term</h3>
+            <p>Long-term sleep problems such as insomnia and sleep apnoea have been linked with different gut bacteria. Researchers do not yet know whether poor sleep changes the microbiome, whether the microbiome affects sleep, or both.</p>
+          </div>
+          <div class="habit__block">
+            <h3>For your overall health</h3>
+            <p>Enough regular sleep supports your immune system, mood, weight and blood sugar control. Most adults need seven or more hours a night.</p>
+          </div>
+          <div class="habit__block">
+            <h3>What helps</h3>
+            <p>The same bedtime and wake-up time each day, daylight in the morning, a gap between a heavy dinner and bed, a dark and cool room, and less screen time before sleep.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 3. WATER INTAKE ======================= -->
+      <section class="habit" id="water" aria-labelledby="water-title">
+        <div class="habit__intro">
+          <h2 id="water-title">Water intake</h2>
+          <span class="verdict verdict--support">Usually supports</span>
+          <p>Water helps your digestive system work. Whether it directly changes your gut microbes is not yet known in people.</p>
+          <p class="habit__evidence"><strong>How strong is the evidence?</strong> Early. The best detailed study so far was in mice.</p>
+        </div>
+
+        <div class="habit__body">
+          <div class="habit__block">
+            <h3>In the short term</h3>
+            <p>Too little water can make stools hard and slow to pass, which can lead to constipation. In a 2024 mouse study, cutting water intake slowed gut movement and changed the mix of gut bacteria.</p>
+          </div>
+          <div class="habit__block">
+            <h3>In the long term</h3>
+            <p>It is not yet clear whether everyday differences in how much water people drink change their gut microbiome over time. The same mouse study saw changes in the gut's mucus layer and immune cells under heavy water restriction, but this has not been confirmed in people.</p>
+          </div>
+          <div class="habit__block">
+            <h3>For your overall health</h3>
+            <p>Water supports digestion, circulation and body temperature. How much you need depends on the weather, how much you move, your body size and your health. If a doctor has limited your fluids, follow their advice.</p>
+          </div>
+          <div class="habit__block">
+            <h3>What helps</h3>
+            <p>Water through the day, chaas, unsweetened nimbu pani, coconut water, and water-rich foods such as cucumber, watermelon and oranges. Pale yellow urine is a rough sign you are drinking enough.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 4. STRESS ======================= -->
+      <!-- NOTE FOR THE TEAM: the stress, alcohol and smoking sections are worded
+           cautiously from review-paper titles; the full texts could not be opened
+           while drafting. Please check these three against the sources listed at
+           the bottom of the page before launch. -->
+      <section class="habit" id="stress" aria-labelledby="stress-title">
+        <div class="habit__intro">
+          <h2 id="stress-title">Stress</h2>
+          <span class="verdict verdict--depends">It depends</span>
+          <p>Your gut and brain talk to each other all the time through nerves, hormones and immune signals. Researchers call this the gut-brain axis.</p>
+          <p class="habit__evidence"><strong>How strong is the evidence?</strong> Early. Much of it comes from animal studies, and the link runs in both directions.</p>
+        </div>
+
+        <div class="habit__body">
+          <div class="habit__block">
+            <h3>In the short term</h3>
+            <p>Stress can speed up or slow down digestion, and in some people it causes cramps, bloating or loose stools. Short bursts of stress are a normal part of life.</p>
+          </div>
+          <div class="habit__block">
+            <h3>In the long term</h3>
+            <p>Stress that lasts for weeks or months has been linked with changes in gut movement and gut microbes, and with flare-ups of conditions such as irritable bowel syndrome. The gut may also affect mood, so the effect probably goes both ways.</p>
+          </div>
+          <div class="habit__block">
+            <h3>For your overall health</h3>
+            <p>Long-term stress is linked with poor sleep, high blood pressure and low mood.</p>
+          </div>
+          <div class="habit__block">
+            <h3>What helps</h3>
+            <p>Walks, yoga, breathing exercises or meditation, time with friends and family, and regular sleep. If stress feels constant, talk to a doctor or a counsellor.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 5. ALCOHOL ======================= -->
+      <section class="habit" id="alcohol" aria-labelledby="alcohol-title">
+        <div class="habit__intro">
+          <h2 id="alcohol-title">Alcohol</h2>
+          <span class="verdict verdict--limit">Best limited</span>
+          <p>Alcohol passes through your digestive tract and can affect both the gut lining and the microbes living there.</p>
+          <p class="habit__evidence"><strong>How strong is the evidence?</strong> Stronger for heavy, long-term drinking. Less clear for light or occasional drinking.</p>
+        </div>
+
+        <div class="habit__body">
+          <div class="habit__block">
+            <h3>In the short term</h3>
+            <p>A heavy drinking session can irritate the stomach and gut lining, and cause acidity or loose stools.</p>
+          </div>
+          <div class="habit__block">
+            <h3>In the long term</h3>
+            <p>Heavy, long-term drinking is linked with a less varied gut community and a more permeable gut lining. This may let bacterial products into the blood and put extra strain on the liver. Studies of light drinkers are fewer and less consistent.</p>
+          </div>
+          <div class="habit__block">
+            <h3>For your overall health</h3>
+            <p>Regular heavy drinking raises the risk of liver disease, several cancers and heart problems. Some people should avoid alcohol completely, for example during pregnancy, or with liver disease or certain medicines.</p>
+          </div>
+          <div class="habit__block">
+            <h3>What helps</h3>
+            <p>If you drink, keep it occasional, eat before and while you drink, and alternate with water. If cutting down feels hard, a doctor can help.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= 6. SMOKING ======================= -->
+      <section class="habit" id="smoking" aria-labelledby="smoking-title">
+        <div class="habit__intro">
+          <h2 id="smoking-title">Smoking</h2>
+          <span class="verdict verdict--limit">Best avoided</span>
+          <p>Smoking affects the whole body, including the digestive system.</p>
+          <p class="habit__evidence"><strong>How strong is the evidence?</strong> Growing. Several reviews report changes in gut microbes, but findings differ between studies.</p>
+        </div>
+
+        <div class="habit__body">
+          <div class="habit__block">
+            <h3>In the short term</h3>
+            <p>Smoking can worsen acidity and reflux.</p>
+          </div>
+          <div class="habit__block">
+            <h3>In the long term</h3>
+            <p>Studies of smokers report differences in gut bacteria compared with non-smokers, though the exact findings are not the same across studies. Smoking is also linked with a higher risk of Crohn's disease, stomach ulcers and several cancers of the digestive system. Quitting lowers many of these risks over time.</p>
+          </div>
+          <div class="habit__block">
+            <h3>For your overall health</h3>
+            <p>Smoking raises the risk of heart disease, lung disease and many cancers. Quitting helps at any age.</p>
+          </div>
+          <div class="habit__block">
+            <h3>What helps</h3>
+            <p>A doctor, a quitline or a quit-smoking clinic can help, and counselling plus nicotine replacement can improve your chances. Bidis, hookah and chewing tobacco carry risks too.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================= SOURCES ======================= -->
+    <section class="section section--white references" aria-labelledby="sources-title">
+      <div class="container">
+        <h2 id="sources-title">Sources</h2>
+        <ol>
+          <li>Physical activity: <a href="https://www.frontiersin.org/articles/10.3389/fphys.2023.1292673/full" target="_blank" rel="noopener noreferrer">Systematic review of 32 human and animal studies on exercise and the gut microbiota, Frontiers in Physiology, 2023</a> (opens in a new tab).</li>
+          <li>Physical activity guidance: <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener noreferrer">World Health Organization, physical activity fact sheet</a> (opens in a new tab).</li>
+          <li>Sleep: <a href="https://pubmed.ncbi.nlm.nih.gov/39035457/" target="_blank" rel="noopener noreferrer">Gut microbiota and sleep: Interaction mechanisms and therapeutic prospects, Open Life Sciences, 2024</a> (opens in a new tab).</li>
+          <li>Water intake: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11126815/" target="_blank" rel="noopener noreferrer">Sufficient water intake maintains the gut microbiota and immune homeostasis and promotes pathogen elimination, Sato et al., iScience, 2024 (mouse study)</a> (opens in a new tab).</li>
+          <li>Stress: <a href="https://pubmed.ncbi.nlm.nih.gov/30844962/" target="_blank" rel="noopener noreferrer">Stress and the gut microbiota-brain axis</a> (opens in a new tab).</li>
+          <li>Alcohol: <a href="https://pubmed.ncbi.nlm.nih.gov/29352076/" target="_blank" rel="noopener noreferrer">Intestinal dysbiosis and permeability: the yin and yang in alcohol dependence and alcoholic liver disease</a> (opens in a new tab).</li>
+          <li>Smoking: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8962244/" target="_blank" rel="noopener noreferrer">Cigarette Smoking and Human Gut Microbiota in Healthy Adults: A Systematic Review</a> (opens in a new tab).</li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="../js/layout.js" defer></script>
+</body>
+</html>

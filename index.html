@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!--
+  index.html — GutFeeling home page
+  The homepage refresh keeps the existing animated microbe canvas and shared
+  footer. The middle content is intentionally concise: four topic cards lead
+  to the existing guides, followed by the interactive Gut Score entry point.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GutFeeling: Know your Gut</title>
+  <meta name="description" content="Explore how food and everyday habits connect with gut health, and take the GutFeeling awareness score.">
+  <!-- Existing type system: display serif for character, Figtree for readability. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/gutty.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script>document.documentElement.classList.add("js-anim");</script>
+</head>
+<body class="home-page" data-root="">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Homepage hero: keep the original canvas and its script intact. -->
+    <section class="hero home-hero">
+      <!-- Decorative drifting "stain" blobs behind the hero -->
+      <div class="home-hero__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="container hero__grid">
+        <div class="home-hero__copy">
+          <p class="home-eyebrow">Gut health, made understandable</p>
+          <h1>A microscopic world. A <span class="home-hl">remarkable impact.</span></h1>
+          <p class="hero__lead">Billions of microorganisms work together within your gut, interacting with your diet, metabolism and immune system.
+              Understand the science behind your gut microbiome and discover how everyday choices can influence it.</p>
+          <div class="hero__actions">
+            <a class="button button--primary home-cta" href="pages/gut-score.html">Take the Gut Score</a>
+            <a class="home-text-link" href="#explore">Explore the world of gut health <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <!-- This is the existing illustration canvas. Its id, role, and behavior are unchanged. -->
+        <div class="hero__slide">
+          <canvas id="microbe-canvas" role="img" aria-label="Illustration of rod-shaped and round microbes drifting across a microscope slide"></canvas>
+          <p class="hero__caption">An illustrative representation of different microbial shapes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick "how to use the site" path -->
+    <section class="home-steps container reveal" aria-label="How GutFeeling works">
+      <ol>
+        <li><a href="#explore"><b>1</b><span><strong>Learn the basics</strong><small>Food, habits and the microbiome</small></span></a></li>
+        <li><a href="pages/gut-score.html"><b>2</b><span><strong>Check your Gut Score</strong><small>A few quick questions</small></span></a></li>
+        <li><a href="#ask-gutty"><b>3</b><span><strong>Ask Gutty</strong><small>Get answers in plain language</small></span></a></li>
+      </ol>
+    </section>
+
+    <!-- A simple, scannable directory to the site's existing learning pages. -->
+    <section class="home-explore" id="explore" aria-labelledby="explore-title">
+      <div class="container">
+        <div class="home-section-heading reveal">
+          <span class="home-section-heading__rule" aria-hidden="true"></span>
+          <div>
+            <h2 id="explore-title">Explore GutFeeling</h2>
+            <p>Discover the connection between your food, habits and gut health.</p>
+          </div>
+          <span class="home-section-heading__rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="home-topic-grid">
+          <a style="--d:0" class="home-topic reveal home-topic--learn" href="pages/body-health.html">
+            <span class="home-topic__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M17 8h14M21 8v8l-9 17a4 4 0 0 0 3.5 6h17a4 4 0 0 0 3.5-6l-9-17V8"/><path d="M17 27h14M19 33h10M33 12l5-5M35 17h7"/><circle cx="22" cy="31" r="1"/><circle cx="28" cy="35" r="1"/></svg>
+            </span>
+            <span class="home-topic__text"><strong>Learn</strong><span>Get to know your gut and the microbiome.</span></span>
+            <span class="home-topic__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a style="--d:1" class="home-topic reveal home-topic--food" href="pages/food-and-gut.html">
+            <span class="home-topic__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M24 40s-15-8.3-15-20a8 8 0 0 1 15-4 8 8 0 0 1 15 4c0 11.7-15 20-15 20Z"/><path d="M24 15c0-5 3-8 8-9M24 15c-1-4-4-6-8-6"/></svg>
+            </span>
+            <span class="home-topic__text"><strong>Food</strong><span>See how different foods can affect your gut.</span></span>
+            <span class="home-topic__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a style="--d:2" class="home-topic reveal home-topic--habits" href="pages/lifestyle-habits.html">
+            <span class="home-topic__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><circle cx="27" cy="8" r="4"/><path d="m23 17-7 7 7 4 4-6 5 5 7 1M21 29l-5 9M29 28l2 10M22 18l8 1 5-5"/></svg>
+            </span>
+            <span class="home-topic__text"><strong>Habits</strong><span>Explore how daily routines shape gut health.</span></span>
+            <span class="home-topic__arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a style="--d:3" class="home-topic reveal home-topic--diet" href="pages/eat-for-your-gut.html">
+            <span class="home-topic__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none"><path d="M11 7v13M17 7v13M23 7v13M11 14h12M17 20v21M34 7v34M34 7c7 6 7 14 0 18"/></svg>
+            </span>
+            <span class="home-topic__text"><strong>Diet</strong><span>Find approachable ideas for eating well.</span></span>
+            <span class="home-topic__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Score banner follows the supplied teaser reference and opens the live questionnaire. -->
+        <a class="home-score reveal" href="pages/gut-score.html" aria-label="Take the Gut Score questionnaire">
+          <span class="home-score__content">
+            <span class="home-score__kicker">Interactive · 05</span>
+            <strong>Gut Score</strong>
+            <span>Answer a few questions about your food and daily habits, then get your score and practical next steps.</span>
+          </span>
+          <span class="home-score__action">Take the questionnaire</span>
+          <!-- Decorative ring echoes the reference teaser without implying a result. -->
+          <span class="home-score__dial" aria-hidden="true">?</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ASK GUTTY: a question box that opens the chat. See js/gutty.js and server/server.js. -->
+    <section class="ask-gutty reveal" id="ask-gutty" aria-labelledby="ask-gutty-title">
+      <div class="container ask-gutty__inner">
+        <div>
+          <p class="home-eyebrow">New</p>
+          <h2 id="ask-gutty-title">Ask Gutty</h2>
+          <p>Questions about gut health, digestion or what to eat? Ask our assistant. It answers from reviewed educational material, says when the evidence is uncertain, and points you to a healthcare professional when that is the safer step.</p>
+          <form class="ask-gutty__form" data-gutty-form>
+            <label class="sr-only" for="ask-gutty-input">Your question for Gutty</label>
+            <input id="ask-gutty-input" type="text" maxlength="600" placeholder="e.g. Is dahi good for my gut?" autocomplete="off">
+            <button class="button button--primary" type="submit">Ask</button>
+          </form>
+          <div class="ask-gutty__chips" aria-label="Suggested questions">
+            <button type="button" data-gutty-ask="Which Indian foods are good for gut bacteria?">Indian foods for gut bacteria</button>
+            <button type="button" data-gutty-ask="How do I add fibre without feeling bloated?">Fibre without bloating</button>
+            <button type="button" data-gutty-ask="When should I see a doctor about stomach problems?">When to see a doctor</button>
+          </div>
+        </div>
+        <div class="ask-gutty__scope">
+          <ul>
+            <li><b>✓</b><span>Gut health, digestion, the microbiome, food and diet</span></li>
+            <li><b>✓</b><span>Indian meals, millets, dals, dahi and everyday swaps</span></li>
+            <li><b>!</b><span>Not a doctor: no diagnosis, no medicine or supplement doses</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared footer stays generated by layout.js without markup or text changes. -->
+  <div id="site-footer"></div>
+  <script src="js/layout.js" defer></script>
+  <script src="js/gutty.js" defer></script>
+  <script src="js/microbes.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>

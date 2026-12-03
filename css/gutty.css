@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Ask Gutty — chat launcher + panel (used with js/gutty.js)
+   Colours come from the site tokens; fallbacks keep it working on its own.
+   ========================================================================== */
+.gutty-launcher, .gutty-panel { --g-violet: var(--color-violet, #5B3E96); --g-pink: var(--color-pink, #E4577F); --g-ink: var(--color-ink, #1B2A41); --g-soft: var(--color-ink-soft, #4A5A70); --g-line: var(--color-line, #D7E0DD); --g-glass: var(--color-glass, #F4F7F6); --g-wash: var(--color-violet-wash, #EEE9F7); font-family: var(--font-body, "Figtree", system-ui, sans-serif); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- Floating button ---- */
+.gutty-launcher { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 8px; border: 0; border-radius: 999px; background: var(--g-violet); color: #fff; font: 700 0.98rem/1 inherit; cursor: pointer; box-shadow: 0 12px 30px rgba(91, 62, 150, 0.4); animation: gutty-in 600ms 700ms cubic-bezier(.2,.9,.3,1.3) both; transition: transform 160ms ease, box-shadow 160ms ease, opacity 200ms ease; }
+.gutty-launcher:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(91, 62, 150, 0.5); }
+.gutty-launcher:focus-visible, .gutty-panel :focus-visible { outline: 3px solid #CF3F6B; outline-offset: 2px; }
+.gutty-launcher.is-hidden { opacity: 0; pointer-events: none; transform: scale(.8); }
+.gutty-launcher__icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #fff; animation: gutty-wiggle 5s 2.5s ease-in-out infinite; }
+.gutty-launcher__icon svg, .gutty-avatar svg { width: 26px; height: 26px; }
+@keyframes gutty-in { from { opacity: 0; transform: translateY(24px) scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes gutty-wiggle { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-12deg); } 94% { transform: rotate(10deg); } 97% { transform: rotate(-6deg); } }
+
+/* ---- Panel ---- */
+.gutty-panel { position: fixed; right: 20px; bottom: 20px; z-index: 90; display: flex; flex-direction: column; width: min(400px, calc(100vw - 24px)); height: min(640px, calc(100vh - 40px)); overflow: hidden; border: 1px solid var(--g-line); border-radius: 22px; background: #fff; color: var(--g-ink); box-shadow: 0 30px 80px rgba(27, 42, 65, 0.3); opacity: 0; transform: translateY(24px) scale(.96); transform-origin: bottom right; transition: opacity 240ms ease, transform 280ms cubic-bezier(.2,.9,.3,1.1); }
+.gutty-panel[hidden] { display: none; }
+.gutty-panel.is-open { opacity: 1; transform: none; }
+.gutty-head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 14px 16px; background: linear-gradient(120deg, var(--g-violet), #7A56C4 60%, var(--g-pink)); color: #fff; }
+.gutty-avatar { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 50%; background: #fff; }
+.gutty-head__text { flex: 1; min-width: 0; }
+.gutty-head h2 { margin: 0; font: 400 1.2rem/1.2 var(--font-display, "Young Serif", Georgia, serif); color: #fff; }
+.gutty-head p { margin: 0; font-size: .78rem; opacity: .92; }
+.gutty-icon-btn { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.18); color: #fff; font-size: 1rem; cursor: pointer; transition: background .15s, transform .25s; }
+.gutty-icon-btn:hover { background: rgba(255,255,255,.32); }
+.gutty-icon-btn[data-act="clear"]:hover { transform: rotate(-180deg); }
+.gutty-note { margin: 0; padding: 8px 16px; background: var(--g-wash); color: var(--g-soft); font-size: .75rem; line-height: 1.4; }
+
+/* ---- Messages ---- */
+.gutty-log { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px; overflow-y: auto; background: var(--g-glass); scroll-behavior: smooth; }
+.gutty-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: .93rem; line-height: 1.5; animation: gutty-msg 320ms cubic-bezier(.2,.9,.3,1.2) both; overflow-wrap: anywhere; }
+.gutty-msg p { margin: 0 0 .5em; } .gutty-msg p:last-child, .gutty-msg ul:last-child, .gutty-msg ol:last-child { margin-bottom: 0; }
+.gutty-msg ul, .gutty-msg ol { margin: 0 0 .5em; padding-left: 1.3em; } .gutty-msg li { margin-bottom: .25em; }
+.gutty-msg--bot { align-self: flex-start; border: 1px solid var(--g-line); border-bottom-left-radius: 4px; background: #fff; }
+.gutty-msg--user { align-self: flex-end; border-bottom-right-radius: 4px; background: var(--g-violet); color: #fff; }
+.gutty-msg--note { background: var(--g-wash); border-color: transparent; }
+.gutty-msg--error { border-color: #E8B4C3; background: #FDF1F4; color: #8F2447; }
+.gutty-alert { padding: 8px 10px; border-left: 4px solid #D99A1E; border-radius: 6px; background: #FFF6E0; color: #5C4000; font-size: .85rem; }
+.gutty-alert--urgent { border-color: #B3325F; background: #FDECF1; color: #7A1D3F; }
+@keyframes gutty-msg { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.gutty-typing { display: inline-flex; gap: 5px; padding: 4px 2px; }
+.gutty-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--g-violet); animation: gutty-dot 1.1s ease-in-out infinite; }
+.gutty-typing i:nth-child(2) { animation-delay: .15s; } .gutty-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes gutty-dot { 0%, 70%, 100% { opacity: .3; transform: translateY(0); } 35% { opacity: 1; transform: translateY(-5px); } }
+.gutty-starters { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.gutty-starters p { margin: 4px 0 0; color: var(--g-soft); font-size: .8rem; }
+.gutty-chip { padding: 8px 13px; border: 1.5px solid var(--g-line); border-radius: 14px; background: #fff; color: var(--g-violet); font: 600 .86rem/1.3 inherit; text-align: left; cursor: pointer; animation: gutty-msg 400ms both; transition: border-color .15s, background .15s, transform .15s; }
+.gutty-chip:nth-child(3) { animation-delay: 80ms; } .gutty-chip:nth-child(4) { animation-delay: 160ms; } .gutty-chip:nth-child(5) { animation-delay: 240ms; }
+.gutty-chip:hover { border-color: var(--g-violet); background: var(--g-wash); transform: translateX(3px); }
+
+/* ---- Input ---- */
+.gutty-form { display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--g-line); background: #fff; }
+.gutty-form textarea { flex: 1; min-height: 44px; max-height: 110px; padding: 11px 14px; resize: none; border: 1.5px solid var(--g-line); border-radius: 18px; background: var(--g-glass); color: var(--g-ink); font: inherit; font-size: .93rem; line-height: 1.35; }
+.gutty-form textarea:focus { border-color: var(--g-violet); outline: none; box-shadow: 0 0 0 3px rgba(91, 62, 150, .15); background: #fff; }
+.gutty-send { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border: 0; border-radius: 50%; background: var(--g-violet); color: #fff; cursor: pointer; transition: transform .15s, background .15s; }
+.gutty-send:hover { transform: scale(1.07) rotate(-8deg); background: #43297A; }
+.gutty-panel.is-busy .gutty-send { opacity: .5; pointer-events: none; }
+
+@media (max-width: 480px) {
+  .gutty-panel { right: 8px; bottom: 8px; left: 8px; width: auto; height: min(86vh, 640px); }
+  .gutty-launcher { right: 14px; bottom: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gutty-launcher, .gutty-launcher__icon, .gutty-msg, .gutty-chip, .gutty-typing i { animation: none !important; }
+  .gutty-panel { transition: opacity 120ms; transform: none; }
+  .gutty-typing i { opacity: .7; }
+}
+
+/* ---- Home page "Ask Gutty" section ---- */
+.ask-gutty { padding-block: clamp(2.5rem, 6vw, 4.5rem); background: linear-gradient(135deg, var(--color-violet-wash, #EEE9F7), #FBE6EC); }
+.ask-gutty__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+.ask-gutty h2 { margin: 0 0 .5rem; }
+.ask-gutty p { color: var(--color-ink-soft, #4A5A70); }
+.ask-gutty__form { display: flex; gap: .5rem; margin-top: 1.2rem; padding: .4rem; border: 1.5px solid var(--color-line, #D7E0DD); border-radius: 999px; background: #fff; box-shadow: 0 10px 26px rgba(91, 62, 150, .1); transition: box-shadow .2s, border-color .2s; }
+.ask-gutty__form:focus-within { border-color: var(--color-violet, #5B3E96); box-shadow: 0 12px 30px rgba(91, 62, 150, .2); }
+.ask-gutty__form input { flex: 1; min-width: 0; padding: .6rem 1rem; border: 0; outline: none; background: none; font: inherit; color: inherit; }
+.ask-gutty__chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.ask-gutty__chips button { padding: .4rem .9rem; border: 1px solid rgba(91,62,150,.25); border-radius: 999px; background: rgba(255,255,255,.7); color: var(--color-violet, #5B3E96); font: 600 .85rem inherit; cursor: pointer; transition: background .15s, transform .15s; }
+.ask-gutty__chips button:hover { background: #fff; transform: translateY(-2px); }
+.ask-gutty__scope { display: grid; gap: .7rem; padding: 1.4rem; border-radius: 20px; background: rgba(255,255,255,.8); box-shadow: 0 14px 34px rgba(27,42,65,.08); }
+.ask-gutty__scope li { display: flex; gap: .7rem; align-items: flex-start; list-style: none; font-size: .95rem; }
+.ask-gutty__scope ul { margin: 0; padding: 0; display: grid; gap: .7rem; }
+.ask-gutty__scope b { display: grid; width: 1.5rem; height: 1.5rem; flex: none; place-items: center; border-radius: 50%; background: var(--color-violet, #5B3E96); color: #fff; font-size: .8rem; }
+@media (max-width: 52rem) { .ask-gutty__inner { grid-template-columns: 1fr; gap: 1.5rem; } }
+.gutty-msg ul { list-style: disc; } .gutty-msg ol { list-style: decimal; }
+.ask-gutty__form .button { min-height: 44px; padding: .55rem 1.5rem; border: 0; border-radius: 999px; background: var(--color-violet, #5B3E96); color: #fff; font: 700 .95rem inherit; cursor: pointer; transition: background .15s, transform .15s; }
+.ask-gutty__form .button:hover { background: var(--color-violet-deep, #43297A); transform: scale(1.04); }

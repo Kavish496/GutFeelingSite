@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- body-health.html — LEARN PAGE. Styles: css/learn.css. Script: js/learn.js. Illustrations are original schematic SVGs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn | GutFeeling</title>
+<script>document.documentElement.className+=" lr-js"</script>
+<meta name="description" content="An interactive journey into the human gut: digestion, the microbiome, key microbes, prebiotics and probiotics, and simple habits for gut health.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css"><link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/learn.css">
+</head>
+<body data-root="../">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-rod" viewBox="0 0 64 40"><rect x="6" y="11" width="52" height="18" rx="9" fill="currentColor"/><ellipse cx="32" cy="20" rx="14" ry="4" fill="#fff" opacity=".35"/></symbol>
+<symbol id="s-branch" viewBox="0 0 64 40"><path d="M10 33 28 21 54 7M28 21 52 34" stroke="currentColor" stroke-width="9" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="s-curve" viewBox="0 0 64 40"><path d="M8 30Q32 2 56 30" stroke="currentColor" stroke-width="11" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="s-oval" viewBox="0 0 64 40"><ellipse cx="32" cy="20" rx="23" ry="14" fill="currentColor"/><ellipse cx="32" cy="20" rx="10" ry="5" fill="#fff" opacity=".35"/></symbol>
+<symbol id="s-ecoli" viewBox="0 0 64 40"><rect x="16" y="12" width="44" height="16" rx="8" fill="currentColor"/><path d="M16 20q-5-9-9 0t-6 0M30 12q-3-8 2-10M44 28q3 8-2 10" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s-yeast" viewBox="0 0 64 40"><circle cx="26" cy="23" r="14" fill="currentColor"/><circle cx="48" cy="13" r="8" fill="currentColor"/><circle cx="26" cy="23" r="5" fill="#fff" opacity=".35"/></symbol>
+<symbol id="s-arch" viewBox="0 0 64 40"><ellipse cx="20" cy="22" rx="14" ry="10" fill="currentColor"/><ellipse cx="46" cy="16" rx="13" ry="9" fill="currentColor"/></symbol>
+</defs></svg>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div id="site-header"></div>
+<main id="main">
+<div class="lr-progress" aria-hidden="true"><span id="lr-progress-fill"></span></div>
+<header class="lr-hero">
+<!-- Decorative drifting microbes (hidden from assistive technology; motion stops if the visitor prefers reduced motion) -->
+<div class="lr-float" aria-hidden="true">
+<svg class="f1" style="color:#5B3E96" viewBox="0 0 64 40"><use href="#s-rod"/></svg><svg class="f2" style="color:#CF3F6B" viewBox="0 0 64 40"><use href="#s-oval"/></svg><svg class="f3" style="color:#5B3E96" viewBox="0 0 64 40"><use href="#s-curve"/></svg><svg class="f4" style="color:#7A5A0B" viewBox="0 0 64 40"><use href="#s-yeast"/></svg><svg class="f5" style="color:#CF3F6B" viewBox="0 0 64 40"><use href="#s-ecoli"/></svg><svg class="f6" style="color:#1D5A37" viewBox="0 0 64 40"><use href="#s-arch"/></svg><svg class="f7" style="color:#5B3E96" viewBox="0 0 64 40"><use href="#s-branch"/></svg>
+</div>
+<div class="container lr-hero__inner">
+<p class="lr-eyebrow">Learn</p>
+<h1>Take a journey into your gut</h1>
+<p class="lr-hero__lead">Learn how your gut works, meet the microbes that live in it, and find small habits that help. Hover, tap and scroll to explore.</p>
+</div></header>
+<nav class="lr-topbar" aria-label="Jump to a topic"><div class="container">
+<a class="chip" href="#gut">The gut</a><a class="chip" href="#functions">What it does</a><a class="chip" href="#microbiome">Microbiome</a><a class="chip" href="#microbes">Meet the microbes</a><a class="chip" href="#biotics">Pre-, pro-, postbiotics</a><a class="chip" href="#affects">What affects it</a><a class="chip" href="#habits">Habits</a><a class="chip" href="#glossary">Glossary</a><a class="chip" href="#refs">References</a>
+</div></nav>
+
+<section class="lr-sec" id="gut"><div class="container">
+<span class="lr-num">1</span><h2>What is the gut?</h2><p class="lr-lead">Your gut, or digestive system, is a long tube from mouth to anus that turns food into energy and building blocks. Helper organs such as the liver, gallbladder and pancreas support it.</p>
+<div class="lr-two lr-two--diagram">
+<div class="lr-diagram-wrap">
+<figure class="lr-fig lr-fig--diagram">
+<svg id="gut-diagram" viewBox="0 0 640 560" role="group" aria-label="Labelled diagram of the human digestive system. Select an organ to read about it." font-family="Figtree,system-ui,sans-serif">
+<g class="diagram-organs" transform="translate(60 0)">
+<g class="org" data-organ="liver" tabindex="0" role="button" aria-label="Liver"><path d="M128 190 C150 160 235 156 282 176 C270 220 215 240 160 230 C136 224 122 205 128 190Z" fill="#C97B4A" stroke="#8F4F25" stroke-width="2.5"/></g>
+<g class="org" data-organ="gallbladder" tabindex="0" role="button" aria-label="Gallbladder"><path d="M205 232 C195 238 197 254 206 258 C216 258 218 242 213 233Z" fill="#5FA777" stroke="#2F7A52" stroke-width="2"/></g>
+<g class="org" data-organ="pancreas" tabindex="0" role="button" aria-label="Pancreas"><path d="M212 266 C240 254 304 258 348 270 C354 280 340 286 304 282 C266 280 236 286 212 280Z" fill="#E9C46A" stroke="#A8832A" stroke-width="2"/></g>
+<g class="org" data-organ="stomach" tabindex="0" role="button" aria-label="Stomach"><path d="M268 162 C300 156 352 172 354 214 C356 252 314 266 292 250 C280 242 296 234 300 224 C276 224 258 198 268 162Z" fill="#F4A261" stroke="#C56F22" stroke-width="2.5"/></g>
+<g class="org" data-organ="caecum" tabindex="0" role="button" aria-label="Caecum"><circle cx="178" cy="436" r="15" fill="#E4577F" stroke="#B3325F" stroke-width="3"/></g>
+<g class="org" data-organ="appendix" tabindex="0" role="button" aria-label="Appendix"><path d="M170 448 C150 458 150 474 164 476" fill="none" stroke="#A82E59" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M170 448 C150 458 150 474 164 476" fill="none" stroke="#E4577F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="ascending-colon" tabindex="0" role="button" aria-label="Ascending colon"><path d="M178 430 V 316" fill="none" stroke="#B3325F" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 430 V 316" fill="none" stroke="#E4577F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="transverse-colon" tabindex="0" role="button" aria-label="Transverse colon"><path d="M178 316 C178 296 192 296 208 302 C246 316 294 316 332 302 C348 296 344 312 344 326" fill="none" stroke="#B3325F" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 316 C178 296 192 296 208 302 C246 316 294 316 332 302 C348 296 344 312 344 326" fill="none" stroke="#E4577F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="descending-colon" tabindex="0" role="button" aria-label="Descending colon"><path d="M344 322 V 400" fill="none" stroke="#B3325F" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M344 322 V 400" fill="none" stroke="#E4577F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="sigmoid-colon" tabindex="0" role="button" aria-label="Sigmoid colon"><path d="M344 396 C344 430 312 436 290 446 C268 456 262 466 266 480" fill="none" stroke="#B3325F" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M344 396 C344 430 312 436 290 446 C268 456 262 466 266 480" fill="none" stroke="#E4577F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="rectum" tabindex="0" role="button" aria-label="Rectum"><path d="M266 474 V 500" fill="none" stroke="#8E2347" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M266 474 V 500" fill="none" stroke="#C93A68" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="anus" tabindex="0" role="button" aria-label="Anus"><ellipse cx="266" cy="510" rx="11" ry="7" fill="#fff" stroke="#8E2347" stroke-width="3"/><ellipse cx="266" cy="510" rx="4" ry="2.5" fill="#8E2347"/></g>
+<g class="org" data-organ="small-intestine" tabindex="0" role="button" aria-label="Small intestine"><path d="M292 250 C262 262 214 268 216 292 C218 316 302 306 306 328 C310 350 214 342 216 362 C218 382 306 372 308 392 C310 412 236 402 228 416 C220 428 192 420 182 432" fill="none" stroke="#6B4DAA" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/><path d="M292 250 C262 262 214 268 216 292 C218 316 302 306 306 328 C310 350 214 342 216 362 C218 382 306 372 308 392 C310 412 236 402 228 416 C220 428 192 420 182 432" fill="none" stroke="#9C80D6" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="oesophagus" tabindex="0" role="button" aria-label="Oesophagus"><path d="M270 58 C270 90 264 120 266 166" fill="none" stroke="#B3325F" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M270 58 C270 90 264 120 266 166" fill="none" stroke="#E4577F" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="org" data-organ="salivary-glands" tabindex="0" role="button" aria-label="Salivary glands"><ellipse cx="218" cy="60" rx="15" ry="9" fill="#EFA9BE" stroke="#B3325F" stroke-width="1.5"/><ellipse cx="322" cy="60" rx="15" ry="9" fill="#EFA9BE" stroke="#B3325F" stroke-width="1.5"/></g>
+<g class="org" data-organ="mouth" tabindex="0" role="button" aria-label="Mouth"><path d="M238 36 Q270 14 302 36 Q270 64 238 36Z" fill="#E4577F" stroke="#B3325F" stroke-width="2"/><path d="M246 36 Q270 30 294 36" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/></g>
+<g class="journey" aria-hidden="true"><circle id="food-dot" r="9" cx="-50" cy="-50"/></g></g>
+<g class="diagram-labels" font-size="15">
+<g class="lab" data-organ="salivary-glands" aria-hidden="true"><path class="lead" d="M156 57 H210 L264 60"/><circle cx="264" cy="60" r="3.5"/><text x="150" y="62" text-anchor="end">Salivary glands</text></g>
+<g class="lab" data-organ="liver" aria-hidden="true"><path class="lead" d="M156 191 H183 L210 196"/><circle cx="210" cy="196" r="3.5"/><text x="150" y="196" text-anchor="end">Liver</text></g>
+<g class="lab" data-organ="gallbladder" aria-hidden="true"><path class="lead" d="M156 247 H210 L263 248"/><circle cx="263" cy="248" r="3.5"/><text x="150" y="252" text-anchor="end">Gallbladder</text></g>
+<g class="lab" data-organ="ascending-colon" aria-hidden="true"><path class="lead" d="M156 355 H197 L238 360"/><circle cx="238" cy="360" r="3.5"/><text x="150" y="360" text-anchor="end">Ascending colon</text></g>
+<g class="lab" data-organ="caecum" aria-hidden="true"><path class="lead" d="M156 419 H191 L226 432"/><circle cx="226" cy="432" r="3.5"/><text x="150" y="424" text-anchor="end">Caecum</text></g>
+<g class="lab" data-organ="appendix" aria-hidden="true"><path class="lead" d="M156 477 H184 L212 468"/><circle cx="212" cy="468" r="3.5"/><text x="150" y="482" text-anchor="end">Appendix</text></g>
+<g class="lab" data-organ="mouth" aria-hidden="true"><path class="lead" d="M464 31 H413 L362 36"/><circle cx="362" cy="36" r="3.5"/><text x="470" y="36">Mouth</text></g>
+<g class="lab" data-organ="oesophagus" aria-hidden="true"><path class="lead" d="M464 107 H395 L326 112"/><circle cx="326" cy="112" r="3.5"/><text x="470" y="112">Oesophagus</text></g>
+<g class="lab" data-organ="stomach" aria-hidden="true"><path class="lead" d="M464 187 H438 L412 200"/><circle cx="412" cy="200" r="3.5"/><text x="470" y="192">Stomach</text></g>
+<g class="lab" data-organ="pancreas" aria-hidden="true"><path class="lead" d="M464 257 H435 L406 274"/><circle cx="406" cy="274" r="3.5"/><text x="470" y="262">Pancreas</text></g>
+<g class="lab" data-organ="transverse-colon" aria-hidden="true"><path class="lead" d="M464 301 H428 L392 304"/><circle cx="392" cy="304" r="3.5"/><text x="470" y="306">Transverse colon</text></g>
+<g class="lab" data-organ="small-intestine" aria-hidden="true"><path class="lead" d="M464 351 H416 L368 352"/><circle cx="368" cy="352" r="3.5"/><text x="470" y="356">Small intestine</text></g>
+<g class="lab" data-organ="descending-colon" aria-hidden="true"><path class="lead" d="M464 399 H434 L404 386"/><circle cx="404" cy="386" r="3.5"/><text x="470" y="404">Descending colon</text></g>
+<g class="lab" data-organ="sigmoid-colon" aria-hidden="true"><path class="lead" d="M464 447 H421 L378 440"/><circle cx="378" cy="440" r="3.5"/><text x="470" y="452">Sigmoid colon</text></g>
+<g class="lab" data-organ="rectum" aria-hidden="true"><path class="lead" d="M464 483 H395 L326 490"/><circle cx="326" cy="490" r="3.5"/><text x="470" y="488">Rectum</text></g>
+<g class="lab" data-organ="anus" aria-hidden="true"><path class="lead" d="M464 515 H400 L336 508"/><circle cx="336" cy="508" r="3.5"/><text x="470" y="520">Anus</text></g>
+</g></svg>
+<figcaption><span class="figno">Figure 1.</span> The human digestive system (simplified schematic, not to scale). Select any organ or label.</figcaption></figure>
+<div class="lr-diagram-controls"><button id="journey-play" class="button button--solid" type="button" aria-pressed="false">Follow the food</button><span class="lr-legend" aria-hidden="true"><i class="lg-up"></i>Digestive tube <i class="lg-helper"></i>Helper organs</span></div>
+</div>
+<div>
+<div id="organ-panel" class="lr-organ-panel" aria-live="polite"></div>
+<h3>The journey of food</h3><ol class="lr-steps">
+<li><button type="button" data-step-organ="mouth"><b>Mouth:</b> teeth and saliva start breaking food down.</button></li>
+<li><button type="button" data-step-organ="oesophagus"><b>Oesophagus:</b> muscles squeeze food down to the stomach.</button></li>
+<li><button type="button" data-step-organ="stomach"><b>Stomach:</b> churns food with acid and enzymes into a thick liquid.</button></li>
+<li><button type="button" data-step-organ="small-intestine"><b>Small intestine:</b> most digestion happens here, and most nutrients pass into the blood.</button></li>
+<li><button type="button" data-step-organ="ascending-colon"><b>Large intestine:</b> absorbs water, and trillions of microbes ferment leftover fibre.</button></li>
+<li><button type="button" data-step-organ="rectum"><b>Rectum:</b> waste is stored, then leaves the body.</button></li></ol></div></div>
+</div></section>
+
+<section class="lr-sec" id="functions"><div class="container">
+<span class="lr-num">2</span><h2>What does your gut do?</h2><p class="lr-lead">Five big jobs. Tap a card for more.</p>
+<div class="lr-grid"><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🥣</span><span><h3>Digestion</h3><p class="short">Breaks food into small pieces.</p></span></summary><p class="more">Chewing, stomach acid and enzymes turn food into molecules your body can use.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">💧</span><span><h3>Absorption</h3><p class="short">Moves nutrients and water into blood.</p></span></summary><p class="more">Most nutrients are absorbed in the small intestine. The large intestine takes back water.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🛡️</span><span><h3>Immune support</h3><p class="short">A large share of immune tissue lives here.</p></span></summary><p class="more">The gut lining blocks harmful germs while letting nutrients through, and teaches immune cells what is safe.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🧠</span><span><h3>Gut–brain axis</h3><p class="short">Two-way messages with your brain.</p></span></summary><p class="more">Nerves (such as the vagus nerve), hormones and immune signals link gut and brain. Microbes may take part, but research is ongoing.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🧪</span><span><h3>Useful microbe products</h3><p class="short">Microbes make helpful substances.</p></span></summary><p class="more">Fermenting fibre gives short-chain fatty acids like butyrate, which feed colon cells. Some microbes also make vitamins such as vitamin K.</p></details></div></div></section>
+
+<section class="lr-sec" id="microbiome"><div class="container">
+<span class="lr-num">3</span><h2>What is the gut microbiome?</h2><p class="lr-lead">The community of trillions of microbes living in your gut, together with their genes.</p>
+<div class="lr-two">
+<figure class="lr-fig"><svg viewBox="0 0 400 268" role="img" aria-label="Illustration of microbes inside the colon, with the colon wall, mucus layer and gut lumen labelled"><rect x="5" y="30" width="390" height="180" rx="40" fill="#F7D6DF" stroke="#CF3F6B" stroke-width="3"/><rect x="25" y="50" width="350" height="140" rx="30" fill="#FFF8F3"/>
+<path d="M25 80Q45 66 65 80T105 80 145 80 185 80 225 80 265 80 305 80 345 80 375 78" stroke="#E9B6C4" stroke-width="10" fill="none"/>
+<g class="drift d1" style="color:#5B3E96"><use href="#s-rod" x="50" y="100" width="48" height="30"/></g><g class="drift d2" style="color:#5B3E96"><use href="#s-branch" x="150" y="120" width="48" height="30"/></g><g class="drift d3" style="color:#5B3E96"><use href="#s-curve" x="250" y="100" width="48" height="30"/></g>
+<g class="drift d4" style="color:#CF3F6B"><use href="#s-oval" x="110" y="150" width="44" height="28"/></g><g class="drift d5" style="color:#CF3F6B"><use href="#s-ecoli" x="210" y="150" width="52" height="32"/></g><g class="drift d6" style="color:#CF3F6B"><use href="#s-rod" x="290" y="145" width="48" height="30"/></g>
+<g class="drift d7" style="color:#7A5A0B"><use href="#s-yeast" x="320" y="95" width="40" height="26"/></g><g class="drift d8" style="color:#1D5A37"><use href="#s-arch" x="60" y="150" width="44" height="28"/></g>
+<g font-family="Figtree,sans-serif" font-size="11" fill="#1B2A41"><text x="200" y="22" text-anchor="middle">Colon wall (lining)</text><text x="200" y="68" text-anchor="middle" fill="#8F2447">Mucus layer</text><text x="200" y="196" text-anchor="middle" fill="#4A5A70">Gut lumen (the space inside)</text></g>
+<g font-family="Figtree,sans-serif" font-size="11" fill="#4A5A70"><circle cx="40" cy="232" r="5" fill="#5B3E96"/><text x="50" y="236">Gram-positive bacteria</text><circle cx="210" cy="232" r="5" fill="#CF3F6B"/><text x="220" y="236">Gram-negative bacteria</text><circle cx="40" cy="252" r="5" fill="#7A5A0B"/><text x="50" y="256">Yeast (fungus)</text><circle cx="210" cy="252" r="5" fill="#1D5A37"/><text x="220" y="256">Archaea</text></g></svg>
+<figcaption><span class="figno">Figure 2.</span> Cross-section of the colon (schematic, not to scale). Real microbes are far too small to see.</figcaption></figure>
+<div class="lr-grid" style="margin:0">
+<details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🦠</span><h3>Who lives there?</h3></summary><p class="more">Mostly bacteria, plus archaea, fungi (yeasts) and viruses.</p></details>
+<details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">⚖️</span><h3>Helpful vs harmful</h3></summary><p class="more">Many microbes help digest food and train immunity. Some can cause illness, but it often depends on the strain, where it is and how healthy you are. Few are simply “good” or “bad”.</p></details>
+<details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🌈</span><h3>Why diversity and balance matter</h3></summary><p class="more">A varied community is generally more resilient. Low diversity has been linked with some health conditions, though cause and effect are still being studied.</p></details>
+<details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🍛</span><h3>What shapes it?</h3></summary><p class="more">Diet (especially fibre), sleep, activity, stress, medicines such as antibiotics, age and where you live.</p></details>
+</div></div></div></section>
+
+<section class="lr-sec" id="microbes"><div class="container">
+<span class="lr-num">4</span><h2>Meet the gut microbes</h2><p class="lr-lead">Eight well-studied residents. Tap a card to open it.</p>
+<div class="lr-grid" id="microbes-grid"></div>
+<p class="lr-note">Where a micrograph is available it is shown with its credit; otherwise a labelled schematic of the microbe’s typical shape is shown. Effects vary by species and strain, so a name alone does not tell you whether a microbe is helpful or harmful.</p>
+</div></section>
+
+<section class="lr-sec" id="biotics"><div class="container">
+<span class="lr-num">5</span><h2>Prebiotics, probiotics and postbiotics</h2><p class="lr-lead">Three words that sound alike but mean different things.</p>
+<div class="lr-flow" aria-label="How they relate"><span class="fl fl-pre">Prebiotics<small>food</small></span><i aria-hidden="true">→</i><span class="fl fl-pro">Probiotics &amp; your gut microbes<small>live helpers</small></span><i aria-hidden="true">→</i><span class="fl fl-post">Postbiotics<small>useful by-products or inactivated microbes</small></span></div>
+<div class="lr-tri"><div class="lr-card" style="--c:var(--color-violet)"><h3 style="color:var(--color-violet)">Prebiotics</h3><p><b>Food for selected helpful microbes.</b></p><p><strong>Examples:</strong> Onion, garlic, banana, oats, chicory, legumes. Most are types of fibre.</p><p>Not alive: they feed microbes already in your gut.</p></div><div class="lr-card" style="--c:var(--color-pink-strong)"><h3 style="color:var(--color-pink-strong)">Probiotics</h3><p><b>Live microbes that give a health benefit in adequate amounts.</b></p><p><strong>Examples:</strong> Curd or yogurt with live cultures, kefir, some supplements.</p><p>Alive. Benefits depend on the exact strain and dose.</p></div><div class="lr-card" style="--c:#1D5A37"><h3 style="color:#1D5A37">Postbiotics</h3><p><b>Preparations of inanimate (killed) microbes and/or their parts that give a health benefit.</b></p><p><strong>Examples:</strong> Heat-killed microbial preparations. Not the same as just any fermented food.</p><p>Not alive: made from microbes that have been inactivated.</p></div></div>
+<p class="lr-note">Think of it this way: prebiotics are the <b>food</b>, probiotics are the <b>live helpers</b>, postbiotics are <b>inactivated microbes or their parts</b>. Definitions follow the international scientific consensus (WHO/FAO and ISAPP). Not all fermented foods count as probiotics.</p>
+</div></section>
+
+<section class="lr-sec" id="affects"><div class="container">
+<span class="lr-num">6</span><h2>What affects your gut health?</h2><p class="lr-lead">Six everyday influences. Tap a card.</p>
+<div class="lr-grid"><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🥦</span><span><h3>Diet and fibre</h3><p class="short">Fibre feeds helpful microbes.</p></span></summary><p class="more">Varied plant foods support a more diverse microbiome. Raise fibre slowly to avoid gas and bloating.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🚰</span><span><h3>Water</h3><p class="short">Keeps stools soft and moving.</p></span></summary><p class="more">Too little water can contribute to constipation. Needs vary with weather and activity.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🏃</span><span><h3>Physical activity</h3><p class="short">Movement keeps bowels regular.</p></span></summary><p class="more">Activity helps digestion. Some studies link it to a richer microbiome, but findings are mixed.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">😴</span><span><h3>Sleep</h3><p class="short">Poor sleep and gut may affect each other.</p></span></summary><p class="more">Short or disrupted sleep has been linked with gut changes in small studies. Cause and effect are not settled.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">🧘</span><span><h3>Stress</h3><p class="short">The gut reacts to the mind.</p></span></summary><p class="more">Stress can change gut movement and sensitivity, which may cause cramps or loose stools.</p></details><details class="lr-card"><summary><span class="lr-ico" aria-hidden="true">💊</span><span><h3>Antibiotics and medicines</h3><p class="short">Can disturb microbes.</p></span></summary><p class="more">Antibiotics can reduce microbial diversity for a time, and some other medicines affect the gut. Never stop a prescribed medicine on your own.</p></details></div></div></section>
+
+<section class="lr-sec" id="habits"><div class="container">
+<span class="lr-num">7</span><h2>Small Habits, Happier Gut!</h2><p class="lr-lead">Small, steady changes beat big, sudden ones.</p>
+<div class="lr-grid"><div class="lr-card"><span class="lr-ico" aria-hidden="true">🍎</span><h3 style="margin-top:.75rem">Eat variety</h3><p>Aim for many colours of fruit and vegetables.</p></div><div class="lr-card"><span class="lr-ico" aria-hidden="true">🌾</span><h3 style="margin-top:.75rem">Choose fibre</h3><p>Dal, beans, oats, millets, whole grains, nuts.</p></div><div class="lr-card"><span class="lr-ico" aria-hidden="true">💦</span><h3 style="margin-top:.75rem">Stay hydrated</h3><p>Sip water through the day.</p></div><div class="lr-card"><span class="lr-ico" aria-hidden="true">🥛</span><h3 style="margin-top:.75rem">Add fermented foods</h3><p>Curd, buttermilk, idli or dosa batter, if they suit you.</p></div><div class="lr-card"><span class="lr-ico" aria-hidden="true">🚶</span><h3 style="margin-top:.75rem">Move often</h3><p>Walk, cycle, play or do yoga most days.</p></div><div class="lr-card"><span class="lr-ico" aria-hidden="true">🌙</span><h3 style="margin-top:.75rem">Sleep well</h3><p>Most adults need seven or more hours.</p></div><div class="lr-card"><span class="lr-ico" aria-hidden="true">🌿</span><h3 style="margin-top:.75rem">Manage stress</h3><p>Breathing, time outdoors, talking to someone.</p></div><div class="lr-card"><span class="lr-ico" aria-hidden="true">⚕️</span><h3 style="margin-top:.75rem">Use antibiotics wisely</h3><p>Only when a doctor prescribes them.</p></div></div>
+</div></section>
+
+<section class="lr-sec" id="glossary"><div class="container"><span class="lr-num">8</span><h2>Glossary</h2><p class="lr-lead">Plain-language meanings for the terms used on this site. Search, or filter by topic.</p>
+<div class="gl-tools"><label class="gl-search"><span class="sr-only">Search the glossary</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="glossary-search" type="search" placeholder="Search terms, e.g. fibre" autocomplete="off"></label><span id="glossary-count" class="gl-count" aria-live="polite"></span></div>
+<div id="glossary-chips" class="chips" role="group" aria-label="Filter glossary by topic"></div>
+<dl id="glossary-list" class="lr-gloss"></dl><p id="glossary-empty" class="lr-note" hidden>No terms match your search. Try a shorter word.</p></div></section>
+
+<section class="lr-cta"><div class="container">
+<h2>Now That You Know Your Gut, Discover Your Gut Score!</h2>
+<p>Gut health depends on several things: what you eat, how much fibre and water you get, how you digest, and how you live.</p>
+<a class="button" href="gut-score.html">Discover Your Gut Score</a>
+<p style="font-size:var(--text-s)">The Gut Score is an educational wellness indicator. It is not a medical diagnosis or a laboratory measurement.</p>
+</div></section>
+
+<div class="container lr-src" id="refs"><h2 style="font-size:var(--text-m)">References</h2><ol>
+<li>NIDDK (NIH). <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works">Your Digestive System &amp; How it Works</a>.</li>
+<li>Thursby E, Juge N. Introduction to the human gut microbiota. <em>Biochem J</em> 2017. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5433529/">PMC5433529</a>.</li>
+<li>Hill C et al. Expert consensus on the definition and scope of probiotics. <em>Nat Rev Gastroenterol Hepatol</em> 2014. <a href="https://www.nature.com/articles/nrgastro.2014.66">doi:10.1038/nrgastro.2014.66</a>.</li>
+<li>Gibson GR et al. Expert consensus on the definition and scope of prebiotics. <em>Nat Rev Gastroenterol Hepatol</em> 2017. <a href="https://www.nature.com/articles/nrgastro.2017.75">doi:10.1038/nrgastro.2017.75</a>.</li>
+<li>Salminen S et al. The ISAPP consensus statement on postbiotics. <em>Nat Rev Gastroenterol Hepatol</em> 2021. <a href="https://www.nature.com/articles/s41575-021-00440-6">doi:10.1038/s41575-021-00440-6</a>.</li>
+<li>FAO/WHO. <a href="https://www.fao.org/3/a0512e/a0512e.pdf">Health and Nutritional Properties of Probiotics in Food</a> (2001).</li></ol>
+<p>General education only, not medical advice. See a doctor or registered dietitian for symptoms or health conditions.</p></div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/layout.js" defer></script><script src="../js/learn.js" defer></script>
+</body></html>
